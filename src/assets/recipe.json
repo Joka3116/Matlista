@@ -1,0 +1,187 @@
+[
+  {
+    "id": 1,
+    "title": "Halloumi Shawarma",
+    "description": "Riven och ugnsbakad halloumi med kryddig shawarmakaraktär, serveras i tunnbröd.",
+    "tags": ["vegetariskt", "mellanöstern", "wrap", "snabb", "festligt"],
+    "keyComponents": {
+      "protein": "halloumi",
+      "fatBase": "yoghurt",
+      "base": "tunnbröd"
+    },
+    "ingredients": [
+      { "item": "Halloumi", "amount": 440, "unit": "g" },
+      { "item": "Shawarmakryddor", "amount": 3, "unit": "tsk" },
+      { "item": "Grekisk yoghurt", "amount": 2, "unit": "tsk" },
+      { "item": "Rödlök", "amount": 1, "unit": "st" },
+      { "item": "Gurka", "amount": 1, "unit": "st" },
+      { "item": "Tomat", "amount": 200, "unit": "g" },
+      { "item": "Tunnbröd", "amount": 4, "unit": "st" },
+      { "item": "Vitlökssås", "amount": 1, "unit": "valfri" }
+    ],
+    "instructions": [
+      "Sätt ugnen på 180°C.",
+      "Torka halloumin och riv den med grova sidan av ett rivjärn eller en osthyvel.",
+      "Blanda halloumin med kryddor, olja och yoghurt.",
+      "Grädda på plåt under folie i 10 min, sen utan folie i 3-5 min.",
+      "Hacka grönsaker och blanda med sumac, örter och citron.",
+      "Servera i tunnbröd med vitlökssås."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Caramelized Onion Pasta",
+    "description": "En ljuvlig pasta där hel vitlök och lök rostas mjuka i ugnen för maximal sötma.",
+    "tags": ["vegetariskt", "pasta", "ugnsrostat", "lyxigt", "vego"],
+    "keyComponents": {
+      "protein": "vit-bas",
+      "fatBase": "grädde",
+      "base": "pasta"
+    },
+    "ingredients": [
+      { "item": "Gul lök", "amount": 8, "unit": "st" },
+      { "item": "Soltorkade tomater", "amount": 1, "unit": "burk" },
+      { "item": "Vitlök", "amount": 1, "unit": "st" },
+      { "item": "Grädde", "amount": 500, "unit": "ml" },
+      { "item": "Pasta", "amount": 400, "unit": "g" },
+      { "item": "Färsk persilja", "amount": 1, "unit": "kruka" }
+    ],
+    "instructions": [
+      "Sätt ugnen på 200°C.",
+      "Hacka löken grovt och lägg i en ugnsform med soltorkade tomater och deras olja.",
+      "Skär toppen av vitlöken och placera i mitten. Täck med folie.",
+      "Grädda i ugnen i 1 timme.",
+      "Pressa ut den mjuka vitlöken, blanda med citron, persilja och grädde.",
+      "Vänd ner nykokt pasta och servera."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Thaibiffar i Röd Curry",
+    "description": "Smakrika vegetariska biffar som sjuder i en krämig kokossås.",
+    "tags": ["veganskt", "asiatiskt", "starkt", "gryta", "vardag"],
+    "keyComponents": {
+      "protein": "formbar-färs",
+      "fatBase": "kokosmjölk",
+      "base": "ris"
+    },
+    "ingredients": [
+      { "item": "Formbar vegofärs", "amount": 500, "unit": "g" },
+      { "item": "Röd currypasta", "amount": 2, "unit": "msk" },
+      { "item": "Kokosgrädde", "amount": 500, "unit": "ml" },
+      { "item": "Ingefära", "amount": 4, "unit": "cm" },
+      { "item": "Sambal oelek", "amount": 2, "unit": "tsk" },
+      { "item": "Japansk soja", "amount": 1, "unit": "msk" },
+      { "item": "Ris", "amount": 4, "unit": "portioner" }
+    ],
+    "instructions": [
+      "Blanda färsen med vitlök, ingefära, sambal, chili, citron och koriander.",
+      "Forma biffar och låt vila i kylen 20 min.",
+      "Stek biffarna eller kör i AirFryer (185°C i 25 min).",
+      "Fräs currypasta i olja, tillsätt soja, honung, gurkmeja och kokosgrädde.",
+      "Låt småkoka och vänd ner biffarna vid servering med ris."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Vegetarisk Lasagne",
+    "description": "En fyllig och smakrik lasagne med långkokt sojafärssås och krämig bechamel.",
+    "tags": ["vegetariskt", "vego", "pasta", "långkok", "festligt"],
+    "ingredients": [
+      { "item": "Sojafärs", "amount": 600, "unit": "g", "section": "Sojafärssås" },
+      { "item": "Gul lök", "amount": 2, "unit": "st", "section": "Sojafärssås" },
+      { "item": "Morötter", "amount": 2, "unit": "st", "section": "Sojafärssås" },
+      { "item": "Vitlök", "amount": 3, "unit": "st", "section": "Sojafärssås" },
+      { "item": "Röd chili", "amount": 1, "unit": "st", "section": "Sojafärssås" },
+      { "item": "Krossade tomater", "amount": 3, "unit": "burk", "section": "Sojafärssås" },
+      { "item": "Tomatpuré", "amount": 3, "unit": "msk", "section": "Sojafärssås" },
+      { "item": "Rödvin", "amount": 2, "unit": "dl", "section": "Sojafärssås" },
+      { "item": "Kinesisk soja", "amount": 1, "unit": "msk", "section": "Sojafärssås" },
+      { "item": "Torkade örter", "amount": 3, "unit": "tsk", "section": "Sojafärssås" },
+      { "item": "Smör", "amount": 4, "unit": "msk", "section": "Bechamelsås" },
+      { "item": "Vetemjöl", "amount": 4, "unit": "msk", "section": "Bechamelsås" },
+      { "item": "Mjölk", "amount": 1, "unit": "L", "section": "Bechamelsås" },
+      { "item": "Muskot", "amount": 1, "unit": "krm", "section": "Bechamelsås" },
+      { "item": "Lasagneplattor", "amount": 1, "unit": "förp", "section": "Bygg lasagnen" },
+      { "item": "Mozzarella", "amount": 3, "unit": "st", "section": "Bygg lasagnen" },
+      { "item": "Parmesan", "amount": 300, "unit": "g", "section": "Bygg lasagnen" }
+    ],
+    "instructions": [
+      { "text": "Fräs lök, vitlök, chili och rivna morötter mjuka i rikligt med olja.", "section": "Sojafärssås" },
+      { "text": "Tillsätt tomatpuré, örter och färs. Fräs en stund och slå på vin, soja och tomater.", "section": "Sojafärssås" },
+      { "text": "Sjud under lock i 1–2 timmar. Smaka av med salt, peppar och socker.", "section": "Sojafärssås" },
+      { "text": "Smält smör, vispa ner mjöl och tillsätt mjölk lite i taget under omrörning.", "section": "Bechamelsås" },
+      { "text": "Låt sjuda tills såsen tjocknar. Krydda rejält med muskot, salt och vitpeppar.", "section": "Bechamelsås" },
+      { "text": "Varva färssås, bechamel och plattor. Lägg riven mozzarella i mitten och på toppen.", "section": "Bygg lasagnen" },
+      { "text": "Grädda i 220°C i ca 25–30 min. Låt vila 15 min innan servering.", "section": "Bygg lasagnen" }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Pumparisotto med Salvia",
+    "description": "Lisa Lemkes kalasrisotto som ska vara krämig med en lätt tuggighet i risets kärna.",
+    "tags": ["vegetariskt", "vego", "italienskt", "höst", "lyxigt"],
+    "ingredients": [
+      { "item": "Pumpa", "amount": 600, "unit": "g", "section": "Ingredienser" },
+      { "item": "Gul lök", "amount": 1, "unit": "st", "section": "Ingredienser" },
+      { "item": "Vitlök", "amount": 2, "unit": "st", "section": "Ingredienser" },
+      { "item": "Olivolja", "amount": 2, "unit": "msk", "section": "Ingredienser" },
+      { "item": "Carnaroliris", "amount": 3, "unit": "dl", "section": "Ingredienser" },
+      { "item": "Vitt vin", "amount": 2, "unit": "dl", "section": "Ingredienser" },
+      { "item": "Hönsbuljong", "amount": 1.5, "unit": "L", "section": "Ingredienser" },
+      { "item": "Parmesan", "amount": 3, "unit": "dl", "section": "Ingredienser" },
+      { "item": "Salt & Peppar", "amount": 1, "unit": "tsk", "section": "Ingredienser" },
+      { "item": "Pumpakärnor", "amount": 2, "unit": "dl", "section": "Servering" },
+      { "item": "Smör", "amount": 40, "unit": "g", "section": "Servering" },
+      { "item": "Färsk salvia", "amount": 1, "unit": "kruka", "section": "Servering" },
+      { "item": "Citron", "amount": 1, "unit": "st", "section": "Servering" }
+    ],
+    "instructions": [
+      { "text": "Skala pumpan och skär pumpaköttet i bitar. Skala och finhacka lök och vitlök.", "section": "Gör så här" },
+      { "text": "Hetta upp en stor kastrull med olivolja och fräs lök och vitlök tills löken är mjuk.", "section": "Gör så här" },
+      { "text": "Tillsätt pumpa samt ris och låt det fräsa med under omrörning.", "section": "Gör så här" },
+      { "text": "Rör ner vinet och låt det koka in. Späd i omgångar med buljong.", "section": "Gör så här" },
+      { "text": "Låt riset sjuda tills det blivit mjukt men med lite kärna. Rör kraftigt på slutet.", "section": "Gör så här" },
+      { "text": "Stäng av värmen. Rör ner parmesan, smaka av och täck med lock.", "section": "Gör så här" },
+      { "text": "Rosta pumpakärnorna i en torr stekpanna, salta lätt.", "section": "Servering" },
+      { "text": "Stek salviabladen kort i smör. Rör ner smöret i risotton.", "section": "Servering" },
+      { "text": "Servera risotton toppad med parmesan, salvia, kärnor och citronskal.", "section": "Servering" }
+    ]
+  },
+  {
+  "id": 6,
+  "title": "Coconut Lime Tofu",
+  "description": "En krämig och smakrik 15-minutersrätt med stekt tofu i en zingy kokossås med lime och chili.",
+  "tags": ["veganskt", "asiatiskt", "snabb", "vardag", "starkt"],
+  "keyComponents": {
+    "protein": "tofu",
+    "fatBase": "kokosmjölk",
+    "base": "ris"
+  },
+  "ingredients": [
+    { "item": "Tofu (fast)", "amount": 400, "unit": "g", "section": "Protein" },
+    { "item": "Sesamolja", "amount": 3, "unit": "msk", "section": "Bas" },
+    { "item": "Gul lök", "amount": 0.5, "unit": "st", "section": "Bas" },
+    { "item": "Vitlök", "amount": 3, "unit": "st", "section": "Bas" },
+    { "item": "Ingefära", "amount": 2, "unit": "cm", "section": "Bas" },
+    { "item": "Röd currypasta", "amount": 2, "unit": "msk", "section": "Smaksättning" },
+    { "item": "Sriracha", "amount": 2, "unit": "msk", "section": "Smaksättning" },
+    { "item": "Kokosmjölk", "amount": 300, "unit": "ml", "section": "Sås" },
+    { "item": "Farinsocker", "amount": 2, "unit": "tsk", "section": "Sås" },
+    { "item": "Japansk soja", "amount": 2, "unit": "msk", "section": "Sås" },
+    { "item": "Lime", "amount": 1, "unit": "st", "section": "Sås" },
+    { "item": "Salladslök", "amount": 1, "unit": "kruka", "section": "Servering" },
+    { "item": "Sesamfrön", "amount": 1, "unit": "msk", "section": "Servering" },
+    { "item": "Ris", "amount": 4, "unit": "portioner", "section": "Servering" }
+  ],
+  "instructions": [
+    { "text": "Pressa tofun mellan hushållspapper i 10 min för att få ut vätska. Skär i skivor.", "section": "Förberedelser" },
+    { "text": "Hetta upp sesamolja och stek tofun tills den är gyllenbrun på båda sidor. Lyft ur pannan.", "section": "Stekning" },
+    { "text": "Fräs skivad lök, hackad vitlök, riven ingefära, currypasta och sriracha i samma panna tills det doftar gott.", "section": "Sås" },
+    { "text": "Tillsätt kokosmjölk, socker, soja och limesaft. Låt sjuda upp.", "section": "Sås" },
+    { "text": "Lägg tillbaka tofun i såsen. Toppa med salladslök och sesamfrön. Servera med ris.", "section": "Servering" }
+  ]
+}
+
+  
+]
