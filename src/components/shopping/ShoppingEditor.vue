@@ -130,8 +130,7 @@ const removeItem = (itemToRemove) => {
 
 <style scoped>
 /* Här har jag kopierat EXAKT den CSS du hade i din stora fil */
-.list-content { padding-bottom: 100px;
-    width: 90%;
+.list-content { padding-bottom: 100px;;
 
 }
 
