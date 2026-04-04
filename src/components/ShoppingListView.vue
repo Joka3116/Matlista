@@ -153,9 +153,7 @@ const removeItem = (itemToRemove) => {
   localItems.value = localItems.value.filter(i => i !== itemToRemove);
 };
 </script>
-
 <template>
-
   <div class="shopping-page">
     <div class="content-wrapper">
       <div class="top-nav">
@@ -167,288 +165,152 @@ const removeItem = (itemToRemove) => {
       </div>
 
       <header class="list-header">
-        <h1>Handlingslista</h1>
-        <p>{{ listData.title }}</p>
+        <h1>Inköpslista</h1>
+        <div v-if="listData.recipes && listData.recipes.length > 0" class="source-info">
+          <p>Handlar för:</p>
+          <div class="recipe-pills">
+            <span v-for="r in listData.recipes" :key="r.id" class="recipe-pill">
+              {{ r.title }}
+            </span>
+          </div>
+        </div>
       </header>
 
       <main class="list-content">
+
+
         <div v-for="(items, category) in groupedItems" :key="category" class="category-group">
           <h2 class="category-title">{{ category }}</h2>
           
-<div v-for="ing in items" :key="ing.item" 
-     class="item-row" 
-     :class="{ 'shopped': shoppedItems.includes(ing) && !isEditMode }"
-     @click="toggleShopItem(ing)">
-  
-  <div class="item-main">
-    <div v-if="!isEditMode" class="shop-check-box">
-      <span v-if="shoppedItems.includes(ing)">✓</span>
-    </div>
+          <div v-for="ing in items" :key="ing.item" 
+               class="item-row" 
+               :class="{ 'shopped': shoppedItems.includes(ing) && !isEditMode }"
+               @click="toggleShopItem(ing)">
+            
+            <div class="item-main">
+              <div v-if="!isEditMode" class="shop-check-box">
+                <span v-if="shoppedItems.includes(ing)">✓</span>
+              </div>
+              <div class="item-text">
+                <span class="item-name">{{ ing.item }}</span>
+                <span class="item-qty">{{ ing.amount }} {{ ing.unit }}</span>
+              </div>
+            </div>
 
-    <div class="item-text">
-      <span class="item-name">{{ ing.item }}</span>
-      <span class="item-qty">{{ ing.amount }} {{ ing.unit }}</span>
-    </div>
-  </div>
-
-  <div v-if="isEditMode" class="edit-controls" @click.stop>
-    <div v-if="category === 'FRUKT & GRÖNT' || category === 'MEJERI & OST' || category === 'BRÖD' || category === 'SKAFFERI' || category === 'FRYST' || category === 'KRYDDOR' || category === 'ÖVRIGT'" class="mini-picker">
-      <select @change="(e) => setManualCategory(ing.item, e.target.value)">
-        <option disabled selected>Byt kategori...</option>
-        <option v-for="cat in categoryOrder.filter(c => c !== 'ÖVRIGT')" :key="cat" :value="cat">
-          {{ cat }}
-        </option>
-      </select>
-    </div>
-
-    <button class="circ-btn" @click="updateAmount(ing, -1)">−</button>
-    <button class="circ-btn" @click="updateAmount(ing, 1)">+</button>
-    <button class="remove-btn" @click="removeItem(ing)">🗑</button>
-  </div>
-</div>
+            <div v-if="isEditMode" class="edit-controls" @click.stop>
+              <div class="mini-picker">
+                <select @change="(e) => setManualCategory(ing.item, e.target.value)">
+                  <option disabled selected>Byt...</option>
+                  <option v-for="cat in categoryOrder.filter(c => c !== 'ÖVRIGT')" :key="cat" :value="cat">
+                    {{ cat }}
+                  </option>
+                </select>
+              </div>
+              <div class="amount-stepper">
+                <button @click="updateAmount(ing, -1)">−</button>
+                <button @click="updateAmount(ing, 1)">+</button>
+              </div>
+              <button class="remove-btn-small" @click="removeItem(ing)">🗑</button>
+            </div>
+          </div>
         </div>
-<div v-if="isEditMode" class="add-item-container">
-  <p class="add-label">Lägg till varor</p>
-  <div class="add-input-grid">
-
-        <input 
-      v-model="newItemName" 
-      type="text" 
-      class="input-name"
-      placeholder="Vara att lägga till..." 
-      @keyup.enter="addNewItem"
-    />
-    
-    <select v-model="newItemAmount" class="select-qty">
-      <option v-for="n in amountOptions" :key="n" :value="n">{{ n }}</option>
-    </select>
-
-    <select v-model="newItemUnit" class="select-unit">
-      <option v-for="unit in unitOptions" :key="unit" :value="unit">{{ unit }}</option>
-    </select>
-
-    <button class="add-btn" @click="addNewItem">+</button>
-  </div>
-</div>
+                <div v-if="isEditMode" class="compact-add-item">
+          <div class="add-input-grid">
+            <input 
+              v-model="newItemName" 
+              type="text" 
+              class="input-name"
+              placeholder="Lägg till vara..." 
+              @keyup.enter="addNewItem"
+            />
+            <select v-model="newItemAmount" class="select-qty">
+              <option v-for="n in amountOptions" :key="n" :value="n">{{ n }}</option>
+            </select>
+            <select v-model="newItemUnit" class="select-unit">
+              <option v-for="unit in unitOptions" :key="unit" :value="unit">{{ unit }}</option>
+            </select>
+            <button class="add-btn-small" @click="addNewItem">+</button>
+          </div>
+        </div>
       </main>
 
-<footer class="admin-footer">
-  <div class="admin-btns">
-    <button class="export-btn" @click="exportNewData">📥 Exportera data</button>
-    <button class="clear-data-btn" @click="clearCustomCategories">🗑️ Rensa minne</button>
-  </div>
-  <p>Används för att permanent lära appen nya varor eller nollställa lokala val.</p>
-</footer>
+      <footer class="admin-footer-compact">
+        <div class="admin-btns">
+          <button class="export-btn-small" @click="exportNewData">Export</button>
+          <button class="clear-btn-small" @click="clearCustomCategories">Rensa</button>
+        </div>
+      </footer>
     </div>
   </div>
 </template>
 
 <style scoped>
-/* Återanvänder din snygga kompakta design från tidigare */
+/* --- BAS-LAYOUT --- */
 .shopping-page { min-height: 100vh; background: #fdfdfd; display: flex; justify-content: center; }
-.content-wrapper { width: 100%; max-width: 600px; background: white; }
+.content-wrapper { width: 100%; max-width: 500px; background: white; min-height: 100vh; box-shadow: 0 0 20px rgba(0,0,0,0.02); }
 
-.category-title {
-  font-size: 0.75rem;
-  color: #42b883;
-  padding: 18px 20px 6px;
-  letter-spacing: 1px;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.item-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 20px;
-  border-bottom: 1px solid #f9f9f9;
-}
-
-.item-name { font-weight: 600; font-size: 0.95rem; }
-.item-qty { font-size: 0.8rem; color: #888; }
-.shopped { opacity: 0.3; }
-
-/* MINI PICKER STYLING */
-.mini-picker select {
-  font-size: 0.7rem;
-  padding: 2px 5px;
-  border-radius: 4px;
-  border: 1px solid #eee;
-  background: #fcfcfc;
-  color: #42b883;
-  outline: none;
-}
-
-/* ADMIN FOOTER */
-.admin-footer {
-  margin-top: 50px;
-  padding: 30px;
-  text-align: center;
-  border-top: 1px dashed #eee;
-}
-
-.export-btn {
-  background: #f0f0f0;
-  border: 1px solid #ddd;
-  padding: 8px 15px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  color: #666;
-}
-
-.admin-footer p { font-size: 0.7rem; color: #999; margin-top: 10px; }
-
-
-.shopping-page {
-  min-height: 100vh;
-  background: #fdfdfd;
-  display: flex;
-  justify-content: center;
-}
-
-.content-wrapper {
-  width: 100%;
-  max-width: 600px;
-  background: white;
-  min-height: 100vh;
-  box-shadow: 0 0 20px rgba(0,0,0,0.03);
-}
-
+/* --- NAV & HEADER --- */
 .top-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px;
-  background: white;
-  border-bottom: 1px solid #eee;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 20px; border-bottom: 1px solid #f0f0f0; background: white;
+  position: sticky; top: 0; z-index: 10;
 }
-
-.mode-toggle {
-  display: flex;
-  background: #f0f0f0;
-  padding: 5px;
-  border-radius: 12px;
-  gap: 5px;
-}
-
-.mode-toggle button {
-  border: none;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  background: transparent;
-  color: #777;
-}
-
+.mode-toggle { display: flex; background: #f5f5f5; padding: 4px; border-radius: 10px; gap: 4px; }
+.mode-toggle button { border: none; padding: 6px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; color: #777; background: transparent; cursor: pointer; }
 .mode-toggle button.activeEdit { background: #333; color: white; }
 .mode-toggle button.activeShop { background: #42b883; color: white; }
 
-.list-header { padding: 40px 20px 20px; }
-.list-header h1 { margin: 0; font-size: 2rem; font-weight: 800; }
-.list-header p { margin: 8px 0 0; color: #888; font-size: 1.1rem; }
+.list-header { padding: 20px 20px 10px; text-align: center; }
+.list-header h1 { margin: 0; font-size: 1.6rem; font-weight: 900; letter-spacing: -0.5px; }
 
-/* --- NY KATEGORI-DESIGN --- */
-.category-group { 
-  margin-bottom: 5px; /* Mindre mellanrum mellan grupper för en kompakt vy */
-}
+.source-info { margin-top: 8px; font-size: 0.8rem; color: #999; }
+.recipe-pills { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 5px; }
+.recipe-pill { background: #f0f9f4; color: #42b883; padding: 3px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; }
 
+/* --- ADD ITEM (KOMPAKT) --- */
+.compact-add-item { padding: 15px 20px; background: #fcfcfc; border-bottom: 1px solid #f0f0f0; }
+.add-input-grid { display: flex; gap: 8px; }
+.input-name { flex: 1; border: 1px solid #eee; padding: 8px 12px; border-radius: 8px; outline: none; font-size: 0.9rem; }
+.select-qty, .select-unit { border: 1px solid #eee; padding: 8px; border-radius: 8px; font-size: 0.85rem; background: white; }
+.add-btn-small { background: #42b883; color: white; border: none; width: 36px; height: 36px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+/* --- LIST CONTENT --- */
+.category-group { margin-bottom: 5px; }
 .category-title {
-  font-size: 0.75rem; /* Mindre rubrik */
-  color: #42b883;
-  padding: 18px 20px 6px; /* Mindre luft runt rubriken */
-  letter-spacing: 1px;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-size: 0.7rem; color: #42b883; padding: 15px 20px 4px; letter-spacing: 1px;
+  font-weight: 900; text-transform: uppercase; opacity: 0.8;
 }
 
 .item-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 20px; /* Minskad padding (från 18px till 10px) */
-  border-bottom: 1px solid #f9f9f9;
-  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 20px; border-bottom: 1px solid #fcfcfc; cursor: pointer;
 }
-
-.item-row.shopped { opacity: 0.35; }
-.item-main { 
-  display: flex; 
-  align-items: center; 
-  gap: 15px; /* Något tätare mellan checkbox och text */
-}
-
+.item-row.shopped { opacity: 0.3; text-decoration: line-through; }
+.item-main { display: flex; align-items: center; gap: 12px; }
 .shop-check-box {
-  width: 26px; height: 26px;
-  border: 2px solid #ddd;
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  color: #42b883; font-weight: 900;
+  width: 20px; height: 20px; border: 2px solid #ddd; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; color: #42b883; font-size: 0.7rem;
 }
-
-.shop-check-box {
-  width: 22px; /* Lite mindre checkboxar (från 26px) */
-  height: 22px;
-  border: 2px solid #ddd;
-  border-radius: 6px;
-  font-size: 0.8rem;
-}
-
 .item-text { display: flex; flex-direction: column; }
-.item-name { 
-  font-weight: 600; 
-  font-size: 0.95rem; /* Mindre namn (från 1.05rem) */
-  color: #333; 
-}
-.item-qty { font-size: 0.8rem; color: #777; margin-top: 2px; }
+.item-name { font-weight: 600; font-size: 0.9rem; color: #333; }
+.item-qty { font-size: 0.75rem; color: #999; margin-top: 1px; }
 
-.edit-controls { display: flex; gap: 6px; align-items: center; }
-.circ-btn {
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  border: 1px solid #eee;
-  background: #f9f9f9;
-  font-size: 1rem;
-  display: flex; align-items: center; justify-content: center;
+/* --- EDIT CONTROLS --- */
+.edit-controls { display: flex; gap: 8px; align-items: center; }
+.mini-picker select { font-size: 0.65rem; border: 1px solid #eee; padding: 2px 4px; border-radius: 4px; color: #42b883; background: #fff; }
+.amount-stepper { display: flex; gap: 2px; }
+.amount-stepper button {
+  width: 26px; height: 26px; border: 1px solid #eee; background: #fff;
+  border-radius: 6px; font-size: 1rem; display: flex; align-items: center; justify-content: center; cursor: pointer;
 }
+.remove-btn-small { background: none; border: none; font-size: 1rem; opacity: 0.2; cursor: pointer; padding: 5px; }
+.remove-btn-small:hover { opacity: 1; color: #ff5252; }
 
-.remove-btn { background: none; border: none; font-size: 1.2rem; margin-left: 5px; opacity: 0.3; }
-.text-btn { background: none; border: none; color: #888; font-weight: 600; font-size: 1rem; }
-/* Uppdaterad styling för dropdowns */
-.select-qty, .select-unit {
-  padding: 8px;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-  background: white;
-  font-size: 0.9rem;
-  color: #333;
-  cursor: pointer;
-  appearance: none; /* Tar bort standard-pilen för ett renare utseende */
-  text-align: center;
-}
+/* --- FOOTER --- */
+.admin-footer-compact { padding: 20px; text-align: center; opacity: 0.5; }
+.admin-btns { display: flex; justify-content: center; gap: 10px; }
+.export-btn-small, .clear-btn-small { background: none; border: 1px solid #ddd; padding: 4px 12px; border-radius: 6px; font-size: 0.7rem; font-weight: 600; color: #888; cursor: pointer; }
+.text-btn { background: none; border: none; color: #aaa; font-weight: 700; cursor: pointer; }
 
-.select-qty { width: 50px; }
-.select-unit { width: 70px; }
 
-.input-name {
-  flex: 1;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-  font-size: 0.95rem;
-  min-width: 0;
-}
-
-/* En liten touch för att visa att det är dropdowns */
-.select-qty, .select-unit {
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 5px center;
-  padding-right: 20px;
-}
 </style>

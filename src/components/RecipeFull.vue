@@ -88,13 +88,16 @@ const startShopping = () => {
     .map(ing => ({ ...ing, amount: ing.amount * multiplier.value }))
     .filter((_, idx) => !checkedIngredients.value.includes(idx))
 
+  // Vi skickar med receptet i en array så att ShoppingListView 
+  // kan loopa igenom "källrecepten" på samma sätt som för veckoplaneraren
   emit('createList', {
-    title: `${recipe.value.title} (${multiplier.value === 1 ? '2-4 pers' : '6-8 pers'})`,
-    items: toBuy
+    title: `${recipe.value.title}`,
+    subtitle: multiplier.value === 1 ? '2-4 personer' : '6-8 personer',
+    items: toBuy,
+    recipes: [recipe.value] // Skickar med detta recept som källa
   })
 }
 </script>
-
 <template>
   <div class="page-container" :style="{ background: dynamicGradient }">
     <div v-if="recipe" class="recipe-card-container">
@@ -118,23 +121,35 @@ const startShopping = () => {
             </div>
           </div>
           
-          <button @click="startShopping" class="create-list-btn full-width">
-            🛒 Skapa inköpslista
-          </button>
-          
-          <p class="hint-text">Bocka i det du redan har hemma:</p>
+          <div class="shopping-action-area">
+            <button @click="startShopping" class="create-list-btn full-width">
+              🛒 Skapa inköpslista
+            </button>
+            <p class="shopping-hint">Ingredienser du bockar i här under lämnas utanför listan.</p>
+          </div>
           
           <div v-for="(items, section) in groupedIngredients" :key="section" class="sub-group">
             <h3 v-if="section" class="sub-title">{{ section }}</h3>
             <ul class="clean-list">
-              <li v-for="ing in items" 
-                  :key="ing.originalIndex"
-                  @click="toggleIngredient(ing.originalIndex)"
-                  class="ingredient-item">
-                <span class="checkbox" :class="{ checked: checkedIngredients.includes(ing.originalIndex) }"></span>
-                <span class="amount">{{ ing.calculatedAmount }} {{ ing.unit }}</span>
-                <span class="item">{{ ing.item }}</span>
-              </li>
+<li v-for="ing in items" 
+    :key="ing.originalIndex"
+    @click="toggleIngredient(ing.originalIndex)"
+    class="ingredient-item">
+  
+  <span class="checkbox" :class="{ checked: checkedIngredients.includes(ing.originalIndex) }"></span>
+  
+  <div class="ingredient-text">
+    <template v-if="ing.calculatedAmount && ing.calculatedAmount !== 0">
+      <span class="amount">{{ ing.calculatedAmount }} {{ ing.unit }}</span>
+      <span class="item">{{ ing.item }}</span>
+    </template>
+
+    <template v-else>
+      <span class="item">{{ ing.item }}</span>
+      <span class="unit-hint">({{ ing.unit }})</span>
+    </template>
+  </div>
+</li>
             </ul>
           </div>
         </section>
@@ -160,66 +175,236 @@ const startShopping = () => {
   </div>
 </template>
 
+
 <style scoped>
+/* --- LAYOUT --- */
 .page-container {
   min-height: 100vh;
   width: 100%;
   display: flex;
   justify-content: center;
+  padding: 40px 20px;
   background-attachment: fixed;
   transition: background 0.6s ease;
-  padding: 40px 20px;
 }
 
-.recipe-card-container { max-width: 1000px; width: 100%; }
+.recipe-card-container {
+  max-width: 1000px;
+  width: 100%;
+}
 
-.recipe-header { text-align: center; margin-bottom: 40px; }
-.recipe-header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; color: #1a1a1a; }
-.description { font-style: italic; color: #444; font-size: 1.1rem; margin-bottom: 20px; }
+.recipe-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 30px;
+}
 
-.tag-row { display: flex; justify-content: center; gap: 8px; }
-.tag { background: rgba(255, 255, 255, 0.6); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; color: #444; border: 1px solid rgba(0,0,0,0.05); }
+@media (max-width: 850px) {
+  .recipe-grid { grid-template-columns: 1fr; }
+}
 
-.recipe-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 30px; }
-@media (max-width: 850px) { .recipe-grid { grid-template-columns: 1fr; } }
+/* --- HEADER & TEXT --- */
+.recipe-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
 
-.white-section { background: white; padding: 35px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 20px; }
+.recipe-header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+}
 
-.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.description {
+  font-style: italic;
+  color: #444;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
 
-/* UNDERRUBRIKER (Sections) */
+.tag-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.6);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #444;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* --- SEKTIONER & KORT --- */
+.white-section {
+  background: white;
+  padding: 35px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
 .sub-group { margin-bottom: 25px; }
+
 .sub-title {
   font-size: 0.85rem;
+  font-weight: 800;
   text-transform: uppercase;
-  color: #42b883; /* Grön för att matcha temat */
+  color: #42b883;
   letter-spacing: 1.5px;
   margin-bottom: 15px;
   padding-bottom: 5px;
   border-bottom: 1px solid #f0f0f0;
-  font-weight: 800;
 }
 
-.portion-selector { display: flex; background: #f0f0f0; padding: 4px; border-radius: 12px; }
-.portion-selector button { border: none; background: transparent; padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; color: #666; cursor: pointer; }
-.portion-selector button.active { background: white; color: #1a1a1a; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+/* --- KONTROLLER & KNAPPAR --- */
+.portion-selector {
+  display: flex;
+  background: #f0f0f0;
+  padding: 4px;
+  border-radius: 12px;
+}
 
-.create-list-btn { background: #1a1a1a; color: white; border: none; padding: 14px; border-radius: 14px; font-weight: 800; margin-bottom: 20px; cursor: pointer; }
-.create-list-btn:hover { background: #42b883; }
-.full-width { width: 100%; }
+.portion-selector button {
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #666;
+  cursor: pointer;
+}
 
+.portion-selector button.active {
+  background: white;
+  color: #1a1a1a;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.shopping-action-area {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px dashed #f0f0f0;
+}
+
+.create-list-btn {
+  width: 100%;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.create-list-btn:hover {
+  background: #42b883;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(66, 184, 131, 0.3);
+}
+
+.shopping-hint {
+  font-size: 0.75rem;
+  color: #999;
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.3;
+}
+
+/* --- LISTOR & RADER --- */
 .clean-list { list-style: none; padding: 0; }
-.ingredient-item { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0f0; cursor: pointer; }
-.checkbox { width: 22px; height: 22px; border: 2px solid #ddd; border-radius: 7px; margin-right: 15px; flex-shrink: 0; }
-.checkbox.checked { background: #42b883; border-color: #42b883; }
-.amount { font-weight: 800; min-width: 80px; color: #1a1a1a; }
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+}
+
+.ingredient-text {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #ddd;
+  border-radius: 7px;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.checkbox.checked {
+  background: #42b883;
+  border-color: #42b883;
+}
+
+.amount {
+  font-weight: 800;
+  color: #1a1a1a;
+  white-space: nowrap;
+}
+
+.item {
+  font-weight: 400;
+  color: #333;
+}
+
+.unit-hint {
+  font-size: 0.85rem;
+  color: #888;
+  font-style: italic;
+}
 
 .instruction-list { list-style: none; padding: 0; margin-top: 10px; }
-.instruction-list li { display: flex; gap: 20px; margin-bottom: 25px; cursor: pointer; }
-.step-number { background: #1a1a1a; color: white; min-width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+
+.instruction-list li {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 25px;
+  cursor: pointer;
+}
+
+.step-number {
+  background: #1a1a1a;
+  color: white;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
 .step-number.step-done { background: #42b883; }
 
-.back-btn { background: none; border: none; color: #444; font-weight: 700; margin-bottom: 20px; cursor: pointer; }
-.hint-text { font-size: 0.8rem; color: #888; margin-bottom: 15px; }
-h2 { margin: 0; font-weight: 900; }
+/* --- NAVIGATION --- */
+.back-btn {
+  background: none;
+  border: none;
+  color: #444;
+  font-weight: 700;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
 </style>

@@ -1,0 +1,18 @@
+
+
+[x] Startsida 
+[x] Kolla på hur databas ska byggas upp. 
+[] Ge betyg på recept och vikta ta bort den från sin egen användare om man röstat nej? 
+
+[x] Kolla hur man kan lägga in inköpslista direkt i anteckningar
+
+Hur jag tänker att sidan ska vara: 
+
+På startsidan ska det finnas en kortare beskrivning med bild på mat
+2 valbara knappar: 
+1. Behöver du inspiration? (Koppla till databas, slumpa något recept. Eventuellt dropdown för hur många recept man vill ha)
+2. Vad kan jag laga? Klicka i ingredienser du har hemma och sen väljer sidan X antal recept.
+
+Reviderad: 
+[] Betygsättning på recept
+[] 

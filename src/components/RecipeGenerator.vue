@@ -48,210 +48,115 @@ const replaceRecipe = (index) => {
 // 3. Den "smarta" funktionen som slår ihop ingredienser
 const combineAndCreateList = () => {
   const masterIngredients = [];
-
   selectedRecipes.value.forEach(recipe => {
     recipe.ingredients.forEach(ing => {
-      // Vi letar om ingrediensen redan finns (matchar på namn och enhet)
       const existing = masterIngredients.find(
         item => item.item.toLowerCase() === ing.item.toLowerCase() && item.unit === ing.unit
       );
-
-      if (existing) {
-        existing.amount += ing.amount; // Addera mängden
-      } else {
-        // Skapa en kopia så vi inte ändrar i original-JSON
-        masterIngredients.push({ ...ing });
-      }
+      if (existing) { existing.amount += ing.amount; } 
+      else { masterIngredients.push({ ...ing }); }
     });
   });
 
+  // Skicka med både ingredienserna OCH de valda recepten så RecipeFull kan visa dem
   emit('createList', {
-    title: `Veckolista (${selectedRecipes.value.length} recept)`,
-    items: masterIngredients
+    title: `Veckolista`,
+    items: masterIngredients,
+    recipes: [...selectedRecipes.value] // Skicka med recept-objekten!
   });
 }
 </script>
 
 <template>
-  <div class="generator-wrapper">
-    <div class="generator-card">
-      <button class="back-link" @click="emit('back')">← Tillbaka</button>
-      
-      <header class="gen-header">
-        <h1>Veckoplaneraren</h1>
-        <p>Hur många recept vill du ha den här veckan?</p>
-      </header>
+  <div class="generator-card-modal">
+    <button class="back-link" @click="emit('back')">← Avbryt</button>
+    
+    <header class="gen-header">
+      <h1>Veckoplaneraren</h1>
+      <p>Hur många recept vill du ha?</p>
+    </header>
 
-      <div class="count-selector">
-        <button v-for="n in [1, 2, 3, 4, 5]" 
-                :key="n" 
-                :class="{ active: recipeCount === n }"
-                @click="recipeCount = n">
-          {{ n }}
-        </button>
-      </div>
-
-
-<header class="gen-header">
-  <p>Vilken sorts recept föredrar du?</p>
-</header>
-
-<div class="tag-selector">
-  <button 
-    v-for="tag in ['Vegetariskt','Allt', 'Veganskt', 'Kött']" 
-    :key="tag" 
-    :class="{ active: selectedTag === tag }"
-    @click="selectedTag = tag"
-  >
-    {{ tag }}
-  </button>
-</div>
-
-      
-      
-
-      <button class="generate-btn" @click="generateRandomRecipes">
-        Slumpa fram veckans recept
+    <div class="count-selector">
+      <button v-for="n in [1, 2, 3, 4, 5]" 
+              :key="n" 
+              :class="{ active: recipeCount === n }"
+              @click="recipeCount = n">
+        {{ n }}
       </button>
+    </div>
 
-      <div v-if="selectedRecipes.length > 0" class="results-section">
-        <h3>Dina valda recept:</h3>
-        <div class="recipe-list">
-          <div v-for="(recipe, index) in selectedRecipes" :key="recipe.id" class="recipe-row">
-            <span class="recipe-name">{{ recipe.title }}</span>
-            <button class="refresh-btn" @click="replaceRecipe(index)"> Byt ut recept</button>
-          </div>
+    <div class="tag-selector">
+      <button v-for="tag in ['Vegetariskt','Allt', 'Kött']" 
+              :key="tag" 
+              :class="{ active: selectedTag === tag }"
+              @click="selectedTag = tag">
+        {{ tag }}
+      </button>
+    </div>
+
+    <button class="generate-btn" @click="generateRandomRecipes">
+      Slumpa fram recept
+    </button>
+
+    <div v-if="selectedRecipes.length > 0" class="results-section">
+      <h3>Dina valda recept:</h3>
+      <div class="recipe-list">
+        <div v-for="(recipe, index) in selectedRecipes" :key="recipe.id" class="recipe-row">
+          <span class="recipe-name">{{ recipe.title }}</span>
+          <button class="refresh-btn" @click="replaceRecipe(index)">Byt ut</button>
         </div>
-
-        <button class="finalize-btn" @click="combineAndCreateList">
-          🛒 Skapa samlad inköpslista
-        </button>
       </div>
+
+      <button class="finalize-btn" @click="combineAndCreateList">
+        🛒 Skapa samlad inköpslista
+      </button>
     </div>
   </div>
 </template>
 
 <style scoped>
-.generator-wrapper {
-  min-height: 100vh;
-  padding: 40px 20px;
-  background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
-  display: flex;
-  justify-content: center;
-}
-
-.generator-card {
-  max-width: 600px;
+/* RENSAD CSS FÖR MODAL-ANPASSNING */
+.generator-card-modal {
   width: 100%;
-  background: white;
-  padding: 40px;
-  border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  text-align: center;
 }
 
-.back-link { background: none; border: none; color: #888; cursor: pointer; margin-bottom: 20px; }
+.back-link { background: none; border: none; color: #aaa; cursor: pointer; margin-bottom: 10px; font-size: 0.9rem; }
+.gen-header h1 { font-size: 1.5rem; margin-bottom: 5px; }
+.gen-header p { font-size: 0.9rem; color: #666; margin-bottom: 20px; }
 
-.gen-header { text-align: center; margin-bottom: 30px; }
-.gen-header h1 { font-weight: 800; margin-bottom: 10px; }
-
-.count-selector {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 30px;
+.count-selector, .tag-selector {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 20px;
 }
 
-.count-selector button {
-  width: 50px; height: 50px;
-  border-radius: 12px;
-  border: 2px solid #eee;
-  background: white;
-  font-weight: 800;
-  cursor: pointer;
-  touch-action: manipulation;
+.count-selector button, .tag-selector button {
+  padding: 8px 15px; border-radius: 10px; border: 2px solid #eee;
+  background: white; font-weight: bold; cursor: pointer;
 }
 
-.count-selector button.active {
-  background: #1a1a1a;
-  color: white;
-  border-color: #1a1a1a;
+.count-selector button.active, .tag-selector button.active {
+  background: #1a1a1a; color: white; border-color: #1a1a1a;
 }
+
+.tag-selector button.active { background: #42b883; border-color: #42b883; }
 
 .generate-btn {
-  width: 100%;
-  padding: 18px;
-  background: #42b883;
-  color: white;
-  border: none;
-  border-radius: 15px;
-  font-weight: 800;
-  font-size: 1.1rem;
-  cursor: pointer;
-  margin-bottom: 40px;
-  touch-action: manipulation;
+  width: 100%; padding: 15px; background: #42b883; color: white;
+  border: none; border-radius: 12px; font-weight: 800; cursor: pointer;
 }
 
 .results-section {
-  border-top: 2px dashed #f0f0f0;
-  padding-top: 30px;
+  margin-top: 20px; padding-top: 20px; border-top: 1px dashed #ddd;
 }
 
 .recipe-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px;
-  background: #f9f9f9;
-  border-radius: 12px;
-  margin-bottom: 10px;
-}
-
-.recipe-name { font-weight: 600; }
-
-.refresh-btn {
-  background: white;
-  border: 1px solid #ddd;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 15px; background: #f9f9f9; border-radius: 10px; margin-bottom: 8px;
+  font-size: 0.9rem;
 }
 
 .finalize-btn {
-  width: 100%;
-  margin-top: 20px;
-  padding: 18px;
-  background: #1a1a1a;
-  color: white;
-  border: none;
-  border-radius: 15px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.tag-selector {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 30px;
-  flex-wrap: wrap; /* Bra för mobilen */
-}
-
-.tag-selector button {
-  padding: 10px 18px;
-  border-radius: 20px;
-  border: 2px solid #eee;
-  background: white;
-  font-weight: 700;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.tag-selector button.active {
-  background: #42b883; /* Grön för att visa aktivt val */
-  color: white;
-  border-color: #42b883;
+  width: 100%; margin-top: 15px; padding: 15px; background: #1a1a1a;
+  color: white; border: none; border-radius: 12px; font-weight: 800; cursor: pointer;
 }
 </style>

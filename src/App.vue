@@ -43,11 +43,12 @@ const goBack = () => {
 </script>
 
 <template>
-  <HelloWorld 
-    v-if="currentView === 'home'" 
-    @selectRecipe="goToRecipe"
-    @navigate="handleNavigate"
-  />
+<HelloWorld 
+  v-if="currentView === 'home'" 
+  @selectRecipe="goToRecipe"
+  @navigate="handleNavigate"
+  @createList="handleCreateList" 
+/>
 
   <RecipeFull 
     v-else-if="currentView === 'recipe'" 

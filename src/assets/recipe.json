@@ -3,21 +3,59 @@
     "id": 1,
     "title": "Halloumi Shawarma",
     "description": "Riven och ugnsbakad halloumi med kryddig shawarmakaraktär, serveras i tunnbröd.",
-    "tags": ["vegetariskt", "mellanöstern", "wrap", "snabb", "festligt"],
+    "tags": [
+      "vegetariskt",
+      "mellanöstern",
+      "wrap",
+      "snabb",
+      "festligt"
+    ],
     "keyComponents": {
       "protein": "halloumi",
       "fatBase": "yoghurt",
       "base": "tunnbröd"
     },
     "ingredients": [
-      { "item": "Halloumi", "amount": 440, "unit": "g" },
-      { "item": "Shawarmakryddor", "amount": 3, "unit": "tsk" },
-      { "item": "Grekisk yoghurt", "amount": 2, "unit": "tsk" },
-      { "item": "Rödlök", "amount": 1, "unit": "st" },
-      { "item": "Gurka", "amount": 1, "unit": "st" },
-      { "item": "Tomat", "amount": 200, "unit": "g" },
-      { "item": "Tunnbröd", "amount": 4, "unit": "st" },
-      { "item": "Vitlökssås", "amount": 1, "unit": "valfri" }
+      {
+        "item": "Halloumi",
+        "amount": 440,
+        "unit": "g"
+      },
+      {
+        "item": "Shawarmakryddor",
+        "amount": 3,
+        "unit": "tsk"
+      },
+      {
+        "item": "Grekisk yoghurt",
+        "amount": 2,
+        "unit": "tsk"
+      },
+      {
+        "item": "Rödlök",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "item": "Gurka",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "item": "Tomat",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Tunnbröd",
+        "amount": 4,
+        "unit": "st"
+      },
+      {
+        "item": "Vitlökssås",
+        "amount": 1,
+        "unit": "valfri"
+      }
     ],
     "instructions": [
       "Sätt ugnen på 180°C.",
@@ -32,19 +70,49 @@
     "id": 2,
     "title": "Caramelized Onion Pasta",
     "description": "En ljuvlig pasta där hel vitlök och lök rostas mjuka i ugnen för maximal sötma.",
-    "tags": ["vegetariskt", "pasta", "ugnsrostat", "lyxigt", "vego"],
+    "tags": [
+      "vegetariskt",
+      "pasta",
+      "ugnsrostat",
+      "lyxigt",
+      "vego"
+    ],
     "keyComponents": {
       "protein": "vit-bas",
       "fatBase": "grädde",
       "base": "pasta"
     },
     "ingredients": [
-      { "item": "Gul lök", "amount": 8, "unit": "st" },
-      { "item": "Soltorkade tomater", "amount": 1, "unit": "burk" },
-      { "item": "Vitlök", "amount": 1, "unit": "st" },
-      { "item": "Grädde", "amount": 500, "unit": "ml" },
-      { "item": "Pasta", "amount": 400, "unit": "g" },
-      { "item": "Färsk persilja", "amount": 1, "unit": "kruka" }
+      {
+        "item": "Gul lök",
+        "amount": 8,
+        "unit": "st"
+      },
+      {
+        "item": "Soltorkade tomater",
+        "amount": 1,
+        "unit": "burk"
+      },
+      {
+        "item": "Vitlök",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "item": "Grädde",
+        "amount": 500,
+        "unit": "ml"
+      },
+      {
+        "item": "Pasta",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "item": "Färsk persilja",
+        "amount": 1,
+        "unit": "kruka"
+      }
     ],
     "instructions": [
       "Sätt ugnen på 200°C.",
@@ -59,20 +127,54 @@
     "id": 3,
     "title": "Thaibiffar i Röd Curry",
     "description": "Smakrika vegetariska biffar som sjuder i en krämig kokossås.",
-    "tags": ["veganskt", "asiatiskt", "starkt", "gryta", "vardag"],
+    "tags": [
+      "veganskt",
+      "asiatiskt",
+      "starkt",
+      "gryta",
+      "vardag"
+    ],
     "keyComponents": {
       "protein": "formbar-färs",
       "fatBase": "kokosmjölk",
       "base": "ris"
     },
     "ingredients": [
-      { "item": "Formbar vegofärs", "amount": 500, "unit": "g" },
-      { "item": "Röd currypasta", "amount": 2, "unit": "msk" },
-      { "item": "Kokosgrädde", "amount": 500, "unit": "ml" },
-      { "item": "Ingefära", "amount": 4, "unit": "cm" },
-      { "item": "Sambal oelek", "amount": 2, "unit": "tsk" },
-      { "item": "Japansk soja", "amount": 1, "unit": "msk" },
-      { "item": "Ris", "amount": 4, "unit": "portioner" }
+      {
+        "item": "Formbar vegofärs",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "item": "Röd currypasta",
+        "amount": 2,
+        "unit": "msk"
+      },
+      {
+        "item": "Kokosgrädde",
+        "amount": 500,
+        "unit": "ml"
+      },
+      {
+        "item": "Ingefära",
+        "amount": 4,
+        "unit": "cm"
+      },
+      {
+        "item": "Sambal oelek",
+        "amount": 2,
+        "unit": "tsk"
+      },
+      {
+        "item": "Japansk soja",
+        "amount": 1,
+        "unit": "msk"
+      },
+      {
+        "item": "Ris",
+        "amount": 4,
+        "unit": "portioner"
+      }
     ],
     "instructions": [
       "Blanda färsen med vitlök, ingefära, sambal, chili, citron och koriander.",
@@ -86,102 +188,1026 @@
     "id": 4,
     "title": "Vegetarisk Lasagne",
     "description": "En fyllig och smakrik lasagne med långkokt sojafärssås och krämig bechamel.",
-    "tags": ["vegetariskt", "vego", "pasta", "långkok", "festligt"],
+    "tags": [
+      "vegetariskt",
+      "vego",
+      "pasta",
+      "långkok",
+      "festligt"
+    ],
     "ingredients": [
-      { "item": "Sojafärs", "amount": 600, "unit": "g", "section": "Sojafärssås" },
-      { "item": "Gul lök", "amount": 2, "unit": "st", "section": "Sojafärssås" },
-      { "item": "Morötter", "amount": 2, "unit": "st", "section": "Sojafärssås" },
-      { "item": "Vitlök", "amount": 3, "unit": "st", "section": "Sojafärssås" },
-      { "item": "Röd chili", "amount": 1, "unit": "st", "section": "Sojafärssås" },
-      { "item": "Krossade tomater", "amount": 3, "unit": "burk", "section": "Sojafärssås" },
-      { "item": "Tomatpuré", "amount": 3, "unit": "msk", "section": "Sojafärssås" },
-      { "item": "Rödvin", "amount": 2, "unit": "dl", "section": "Sojafärssås" },
-      { "item": "Kinesisk soja", "amount": 1, "unit": "msk", "section": "Sojafärssås" },
-      { "item": "Torkade örter", "amount": 3, "unit": "tsk", "section": "Sojafärssås" },
-      { "item": "Smör", "amount": 4, "unit": "msk", "section": "Bechamelsås" },
-      { "item": "Vetemjöl", "amount": 4, "unit": "msk", "section": "Bechamelsås" },
-      { "item": "Mjölk", "amount": 1, "unit": "L", "section": "Bechamelsås" },
-      { "item": "Muskot", "amount": 1, "unit": "krm", "section": "Bechamelsås" },
-      { "item": "Lasagneplattor", "amount": 1, "unit": "förp", "section": "Bygg lasagnen" },
-      { "item": "Mozzarella", "amount": 3, "unit": "st", "section": "Bygg lasagnen" },
-      { "item": "Parmesan", "amount": 300, "unit": "g", "section": "Bygg lasagnen" }
+      {
+        "item": "Sojafärs",
+        "amount": 600,
+        "unit": "g",
+        "section": "Sojafärssås"
+      },
+      {
+        "item": "Gul lök",
+        "amount": 2,
+        "unit": "st",
+        "section": "Sojafärssås"
+      },
+      {
+        "item": "Morötter",
+        "amount": 2,
+        "unit": "st",
+        "section": "Sojafärssås"
+      },
+      {
+        "item": "Vitlök",
+        "amount": 3,
+        "unit": "st",
+        "section": "Sojafärssås"
+      },
+      {
+        "item": "Röd chili",
+        "amount": 1,
+        "unit": "st",
+        "section": "Sojafärssås"
+      },
+      {
+        "item": "Krossade tomater",
+        "amount": 3,
+        "unit": "burk",
+        "section": "Sojafärssås"
+      },
+      {
+        "item": "Tomatpuré",
+        "amount": 3,
+        "unit": "msk",
+        "section": "Sojafärssås"
+      },
+      {
+        "item": "Rödvin",
+        "amount": 2,
+        "unit": "dl",
+        "section": "Sojafärssås"
+      },
+      {
+        "item": "Kinesisk soja",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Sojafärssås"
+      },
+      {
+        "item": "Torkade örter",
+        "amount": 3,
+        "unit": "tsk",
+        "section": "Sojafärssås"
+      },
+      {
+        "item": "Smör",
+        "amount": 4,
+        "unit": "msk",
+        "section": "Bechamelsås"
+      },
+      {
+        "item": "Vetemjöl",
+        "amount": 4,
+        "unit": "msk",
+        "section": "Bechamelsås"
+      },
+      {
+        "item": "Mjölk",
+        "amount": 1,
+        "unit": "L",
+        "section": "Bechamelsås"
+      },
+      {
+        "item": "Muskot",
+        "amount": 1,
+        "unit": "krm",
+        "section": "Bechamelsås"
+      },
+      {
+        "item": "Lasagneplattor",
+        "amount": 1,
+        "unit": "förp",
+        "section": "Bygg lasagnen"
+      },
+      {
+        "item": "Mozzarella",
+        "amount": 3,
+        "unit": "st",
+        "section": "Bygg lasagnen"
+      },
+      {
+        "item": "Parmesan",
+        "amount": 300,
+        "unit": "g",
+        "section": "Bygg lasagnen"
+      }
     ],
     "instructions": [
-      { "text": "Fräs lök, vitlök, chili och rivna morötter mjuka i rikligt med olja.", "section": "Sojafärssås" },
-      { "text": "Tillsätt tomatpuré, örter och färs. Fräs en stund och slå på vin, soja och tomater.", "section": "Sojafärssås" },
-      { "text": "Sjud under lock i 1–2 timmar. Smaka av med salt, peppar och socker.", "section": "Sojafärssås" },
-      { "text": "Smält smör, vispa ner mjöl och tillsätt mjölk lite i taget under omrörning.", "section": "Bechamelsås" },
-      { "text": "Låt sjuda tills såsen tjocknar. Krydda rejält med muskot, salt och vitpeppar.", "section": "Bechamelsås" },
-      { "text": "Varva färssås, bechamel och plattor. Lägg riven mozzarella i mitten och på toppen.", "section": "Bygg lasagnen" },
-      { "text": "Grädda i 220°C i ca 25–30 min. Låt vila 15 min innan servering.", "section": "Bygg lasagnen" }
+      {
+        "text": "Fräs lök, vitlök, chili och rivna morötter mjuka i rikligt med olja.",
+        "section": "Sojafärssås"
+      },
+      {
+        "text": "Tillsätt tomatpuré, örter och färs. Fräs en stund och slå på vin, soja och tomater.",
+        "section": "Sojafärssås"
+      },
+      {
+        "text": "Sjud under lock i 1–2 timmar. Smaka av med salt, peppar och socker.",
+        "section": "Sojafärssås"
+      },
+      {
+        "text": "Smält smör, vispa ner mjöl och tillsätt mjölk lite i taget under omrörning.",
+        "section": "Bechamelsås"
+      },
+      {
+        "text": "Låt sjuda tills såsen tjocknar. Krydda rejält med muskot, salt och vitpeppar.",
+        "section": "Bechamelsås"
+      },
+      {
+        "text": "Varva färssås, bechamel och plattor. Lägg riven mozzarella i mitten och på toppen.",
+        "section": "Bygg lasagnen"
+      },
+      {
+        "text": "Grädda i 220°C i ca 25–30 min. Låt vila 15 min innan servering.",
+        "section": "Bygg lasagnen"
+      }
     ]
   },
   {
     "id": 5,
     "title": "Pumparisotto med Salvia",
     "description": "Lisa Lemkes kalasrisotto som ska vara krämig med en lätt tuggighet i risets kärna.",
-    "tags": ["vegetariskt", "vego", "italienskt", "höst", "lyxigt"],
+    "tags": [
+      "vegetariskt",
+      "vego",
+      "italienskt",
+      "höst",
+      "lyxigt"
+    ],
     "ingredients": [
-      { "item": "Pumpa", "amount": 600, "unit": "g", "section": "Ingredienser" },
-      { "item": "Gul lök", "amount": 1, "unit": "st", "section": "Ingredienser" },
-      { "item": "Vitlök", "amount": 2, "unit": "st", "section": "Ingredienser" },
-      { "item": "Olivolja", "amount": 2, "unit": "msk", "section": "Ingredienser" },
-      { "item": "Carnaroliris", "amount": 3, "unit": "dl", "section": "Ingredienser" },
-      { "item": "Vitt vin", "amount": 2, "unit": "dl", "section": "Ingredienser" },
-      { "item": "Hönsbuljong", "amount": 1.5, "unit": "L", "section": "Ingredienser" },
-      { "item": "Parmesan", "amount": 3, "unit": "dl", "section": "Ingredienser" },
-      { "item": "Salt & Peppar", "amount": 1, "unit": "tsk", "section": "Ingredienser" },
-      { "item": "Pumpakärnor", "amount": 2, "unit": "dl", "section": "Servering" },
-      { "item": "Smör", "amount": 40, "unit": "g", "section": "Servering" },
-      { "item": "Färsk salvia", "amount": 1, "unit": "kruka", "section": "Servering" },
-      { "item": "Citron", "amount": 1, "unit": "st", "section": "Servering" }
+      {
+        "item": "Pumpa",
+        "amount": 600,
+        "unit": "g",
+        "section": "Ingredienser"
+      },
+      {
+        "item": "Gul lök",
+        "amount": 1,
+        "unit": "st",
+        "section": "Ingredienser"
+      },
+      {
+        "item": "Vitlök",
+        "amount": 2,
+        "unit": "st",
+        "section": "Ingredienser"
+      },
+      {
+        "item": "Olivolja",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Ingredienser"
+      },
+      {
+        "item": "Carnaroliris",
+        "amount": 3,
+        "unit": "dl",
+        "section": "Ingredienser"
+      },
+      {
+        "item": "Vitt vin",
+        "amount": 2,
+        "unit": "dl",
+        "section": "Ingredienser"
+      },
+      {
+        "item": "Hönsbuljong",
+        "amount": 1.5,
+        "unit": "L",
+        "section": "Ingredienser"
+      },
+      {
+        "item": "Parmesan",
+        "amount": 3,
+        "unit": "dl",
+        "section": "Ingredienser"
+      },
+      {
+        "item": "Salt & Peppar",
+        "amount": 1,
+        "unit": "tsk",
+        "section": "Ingredienser"
+      },
+      {
+        "item": "Pumpakärnor",
+        "amount": 2,
+        "unit": "dl",
+        "section": "Servering"
+      },
+      {
+        "item": "Smör",
+        "amount": 40,
+        "unit": "g",
+        "section": "Servering"
+      },
+      {
+        "item": "Färsk salvia",
+        "amount": 1,
+        "unit": "kruka",
+        "section": "Servering"
+      },
+      {
+        "item": "Citron",
+        "amount": 1,
+        "unit": "st",
+        "section": "Servering"
+      }
     ],
     "instructions": [
-      { "text": "Skala pumpan och skär pumpaköttet i bitar. Skala och finhacka lök och vitlök.", "section": "Gör så här" },
-      { "text": "Hetta upp en stor kastrull med olivolja och fräs lök och vitlök tills löken är mjuk.", "section": "Gör så här" },
-      { "text": "Tillsätt pumpa samt ris och låt det fräsa med under omrörning.", "section": "Gör så här" },
-      { "text": "Rör ner vinet och låt det koka in. Späd i omgångar med buljong.", "section": "Gör så här" },
-      { "text": "Låt riset sjuda tills det blivit mjukt men med lite kärna. Rör kraftigt på slutet.", "section": "Gör så här" },
-      { "text": "Stäng av värmen. Rör ner parmesan, smaka av och täck med lock.", "section": "Gör så här" },
-      { "text": "Rosta pumpakärnorna i en torr stekpanna, salta lätt.", "section": "Servering" },
-      { "text": "Stek salviabladen kort i smör. Rör ner smöret i risotton.", "section": "Servering" },
-      { "text": "Servera risotton toppad med parmesan, salvia, kärnor och citronskal.", "section": "Servering" }
+      {
+        "text": "Skala pumpan och skär pumpaköttet i bitar. Skala och finhacka lök och vitlök.",
+        "section": "Gör så här"
+      },
+      {
+        "text": "Hetta upp en stor kastrull med olivolja och fräs lök och vitlök tills löken är mjuk.",
+        "section": "Gör så här"
+      },
+      {
+        "text": "Tillsätt pumpa samt ris och låt det fräsa med under omrörning.",
+        "section": "Gör så här"
+      },
+      {
+        "text": "Rör ner vinet och låt det koka in. Späd i omgångar med buljong.",
+        "section": "Gör så här"
+      },
+      {
+        "text": "Låt riset sjuda tills det blivit mjukt men med lite kärna. Rör kraftigt på slutet.",
+        "section": "Gör så här"
+      },
+      {
+        "text": "Stäng av värmen. Rör ner parmesan, smaka av och täck med lock.",
+        "section": "Gör så här"
+      },
+      {
+        "text": "Rosta pumpakärnorna i en torr stekpanna, salta lätt.",
+        "section": "Servering"
+      },
+      {
+        "text": "Stek salviabladen kort i smör. Rör ner smöret i risotton.",
+        "section": "Servering"
+      },
+      {
+        "text": "Servera risotton toppad med parmesan, salvia, kärnor och citronskal.",
+        "section": "Servering"
+      }
     ]
   },
   {
-  "id": 6,
-  "title": "Coconut Lime Tofu",
-  "description": "En krämig och smakrik 15-minutersrätt med stekt tofu i en zingy kokossås med lime och chili.",
-  "tags": ["veganskt", "asiatiskt", "snabb", "vardag", "starkt"],
-  "keyComponents": {
-    "protein": "tofu",
-    "fatBase": "kokosmjölk",
-    "base": "ris"
+    "id": 6,
+    "title": "Coconut Lime Tofu",
+    "description": "En krämig och smakrik 15-minutersrätt med stekt tofu i en zingy kokossås med lime och chili.",
+    "tags": [
+      "veganskt",
+      "asiatiskt",
+      "snabb",
+      "vardag",
+      "starkt"
+    ],
+    "keyComponents": {
+      "protein": "tofu",
+      "fatBase": "kokosmjölk",
+      "base": "ris"
+    },
+    "ingredients": [
+      {
+        "item": "Tofu (fast)",
+        "amount": 400,
+        "unit": "g",
+        "section": "Protein"
+      },
+      {
+        "item": "Sesamolja",
+        "amount": 3,
+        "unit": "msk",
+        "section": "Bas"
+      },
+      {
+        "item": "Gul lök",
+        "amount": 0.5,
+        "unit": "st",
+        "section": "Bas"
+      },
+      {
+        "item": "Vitlök",
+        "amount": 3,
+        "unit": "st",
+        "section": "Bas"
+      },
+      {
+        "item": "Ingefära",
+        "amount": 2,
+        "unit": "cm",
+        "section": "Bas"
+      },
+      {
+        "item": "Röd currypasta",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Smaksättning"
+      },
+      {
+        "item": "Sriracha",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Smaksättning"
+      },
+      {
+        "item": "Kokosmjölk",
+        "amount": 300,
+        "unit": "ml",
+        "section": "Sås"
+      },
+      {
+        "item": "Farinsocker",
+        "amount": 2,
+        "unit": "tsk",
+        "section": "Sås"
+      },
+      {
+        "item": "Japansk soja",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Lime",
+        "amount": 1,
+        "unit": "st",
+        "section": "Sås"
+      },
+      {
+        "item": "Salladslök",
+        "amount": 1,
+        "unit": "kruka",
+        "section": "Servering"
+      },
+      {
+        "item": "Sesamfrön",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Servering"
+      },
+      {
+        "item": "Ris",
+        "amount": 4,
+        "unit": "portioner",
+        "section": "Servering"
+      }
+    ],
+    "instructions": [
+      {
+        "text": "Pressa tofun mellan hushållspapper i 10 min för att få ut vätska. Skär i skivor.",
+        "section": "Förberedelser"
+      },
+      {
+        "text": "Hetta upp sesamolja och stek tofun tills den är gyllenbrun på båda sidor. Lyft ur pannan.",
+        "section": "Stekning"
+      },
+      {
+        "text": "Fräs skivad lök, hackad vitlök, riven ingefära, currypasta och sriracha i samma panna tills det doftar gott.",
+        "section": "Sås"
+      },
+      {
+        "text": "Tillsätt kokosmjölk, socker, soja och limesaft. Låt sjuda upp.",
+        "section": "Sås"
+      },
+      {
+        "text": "Lägg tillbaka tofun i såsen. Toppa med salladslök och sesamfrön. Servera med ris.",
+        "section": "Servering"
+      }
+    ]
   },
-  "ingredients": [
-    { "item": "Tofu (fast)", "amount": 400, "unit": "g", "section": "Protein" },
-    { "item": "Sesamolja", "amount": 3, "unit": "msk", "section": "Bas" },
-    { "item": "Gul lök", "amount": 0.5, "unit": "st", "section": "Bas" },
-    { "item": "Vitlök", "amount": 3, "unit": "st", "section": "Bas" },
-    { "item": "Ingefära", "amount": 2, "unit": "cm", "section": "Bas" },
-    { "item": "Röd currypasta", "amount": 2, "unit": "msk", "section": "Smaksättning" },
-    { "item": "Sriracha", "amount": 2, "unit": "msk", "section": "Smaksättning" },
-    { "item": "Kokosmjölk", "amount": 300, "unit": "ml", "section": "Sås" },
-    { "item": "Farinsocker", "amount": 2, "unit": "tsk", "section": "Sås" },
-    { "item": "Japansk soja", "amount": 2, "unit": "msk", "section": "Sås" },
-    { "item": "Lime", "amount": 1, "unit": "st", "section": "Sås" },
-    { "item": "Salladslök", "amount": 1, "unit": "kruka", "section": "Servering" },
-    { "item": "Sesamfrön", "amount": 1, "unit": "msk", "section": "Servering" },
-    { "item": "Ris", "amount": 4, "unit": "portioner", "section": "Servering" }
-  ],
-  "instructions": [
-    { "text": "Pressa tofun mellan hushållspapper i 10 min för att få ut vätska. Skär i skivor.", "section": "Förberedelser" },
-    { "text": "Hetta upp sesamolja och stek tofun tills den är gyllenbrun på båda sidor. Lyft ur pannan.", "section": "Stekning" },
-    { "text": "Fräs skivad lök, hackad vitlök, riven ingefära, currypasta och sriracha i samma panna tills det doftar gott.", "section": "Sås" },
-    { "text": "Tillsätt kokosmjölk, socker, soja och limesaft. Låt sjuda upp.", "section": "Sås" },
-    { "text": "Lägg tillbaka tofun i såsen. Toppa med salladslök och sesamfrön. Servera med ris.", "section": "Servering" }
-  ]
-}
-
-  
+  {
+    "id": 7,
+    "title": "One Pot Chili Cheese Pasta",
+    "description": "En krämig och proteinrik allt-i-ett-pasta med smak av chili, nötfärs och cheddarost.",
+    "tags": [
+      "pasta",
+      "one pot",
+      "proteinrik",
+      "chili cheese",
+      "vardagsmat"
+    ],
+    "keyComponents": {
+      "protein": "Nötfärs, pintobönor och linser",
+      "fatBase": "Grekisk yoghurt och cheddarost",
+      "base": "Fullkornspasta"
+    },
+    "ingredients": [
+      {
+        "item": "Olivolja",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Chilibas"
+      },
+      {
+        "item": "Poblano-peppar, tärnad",
+        "amount": 2,
+        "unit": "st",
+        "section": "Chilibas"
+      },
+      {
+        "item": "Gul lök, tärnad",
+        "amount": 1,
+        "unit": "st",
+        "section": "Chilibas"
+      },
+      {
+        "item": "Vitlöksklyftor, finhackade",
+        "amount": 10,
+        "unit": "st",
+        "section": "Chilibas"
+      },
+      {
+        "item": "Chipotle i adobo, hackad",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Chilibas"
+      },
+      {
+        "item": "Tomatpuré",
+        "amount": 3,
+        "unit": "msk",
+        "section": "Chilibas"
+      },
+      {
+        "item": "Nötfärs (låg fetthalt)",
+        "amount": 500,
+        "unit": "g",
+        "section": "Kött & Bönor"
+      },
+      {
+        "item": "Pintobönor (sköljda)",
+        "amount": 1,
+        "unit": "burk",
+        "section": "Kött & Bönor"
+      },
+      {
+        "item": "Linser (sköljda)",
+        "amount": 1,
+        "unit": "burk",
+        "section": "Kött & Bönor"
+      },
+      {
+        "item": "Krossade tomater (gärna rostade)",
+        "amount": 1,
+        "unit": "burk",
+        "section": "Kött & Bönor"
+      },
+      {
+        "item": "Korianderstjälkar, hackade",
+        "amount": 1,
+        "unit": "knippe",
+        "section": "Kött & Bönor"
+      },
+      {
+        "item": "Salt",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Kryddmix"
+      },
+      {
+        "item": "Chilipulver",
+        "amount": 1.5,
+        "unit": "msk",
+        "section": "Kryddmix"
+      },
+      {
+        "item": "Lökpulver",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Kryddmix"
+      },
+      {
+        "item": "Spiskummin",
+        "amount": 2,
+        "unit": "tsk",
+        "section": "Kryddmix"
+      },
+      {
+        "item": "Starkt currypulver (valfritt)",
+        "amount": 2,
+        "unit": "tsk",
+        "section": "Kryddmix"
+      },
+      {
+        "item": "Rökt paprikapulver",
+        "amount": 1,
+        "unit": "tsk",
+        "section": "Kryddmix"
+      },
+      {
+        "item": "Oxbuljong eller benbuljong",
+        "amount": 5,
+        "unit": "dl",
+        "section": "Pasta"
+      },
+      {
+        "item": "Vatten",
+        "amount": 3.5,
+        "unit": "dl",
+        "section": "Pasta"
+      },
+      {
+        "item": "Sojasås",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Pasta"
+      },
+      {
+        "item": "Fullkornspasta",
+        "amount": 350,
+        "unit": "g",
+        "section": "Pasta"
+      },
+      {
+        "item": "Salt",
+        "amount": 2,
+        "unit": "tsk",
+        "section": "Pasta"
+      },
+      {
+        "item": "Grekisk yoghurt 2% eller skyr",
+        "amount": 1.25,
+        "unit": "dl",
+        "section": "Final"
+      },
+      {
+        "item": "Lagrad cheddarost, riven",
+        "amount": 120,
+        "unit": "g",
+        "section": "Final"
+      },
+      {
+        "item": "Korianderblad, hackade",
+        "amount": 1,
+        "unit": "näve",
+        "section": "Final"
+      }
+    ],
+    "instructions": [
+      "Hetta upp olja i en stor gryta på medelvärme. Tillsätt lök och poblano-peppar, stek tills de mjuknat och fått lite färg, ca 10 minuter.",
+      "Rör ner tomatpuré, vitlök och chipotle. Stek i ytterligare 5 minuter under omrörning tills blandningen mörknar något och doftar aromatiskt.",
+      "Skjut grönsaksblandningen till sidan av grytan. Lägg i nötfärsen och bryn den. Dela sönder färsen och blanda ihop allt när köttet är genomstekt.",
+      "Tillsätt kryddorna och rör om väl. Blanda ner krossade tomater, pintobönor, linser och hackade korianderstjälkar. Låt sjuda i ca 15 minuter. Smaka av.",
+      "Häll i buljong, vatten, soja, pasta och salt. Koka upp och sänk sedan värmen till låg. Sjud under lock i 20–25 minuter tills pastan är mjuk. Ta av locket och sjud i ytterligare 5 minuter tills såsen har tjocknat.",
+      "Rör ner riven cheddar och grekisk yoghurt tills osten smält och grytan är krämig.",
+      "Fördela i 6 portioner och garnera med färsk koriander."
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Sticky sesamtofu",
+    "description": "Ett enkelt och smakrikt recept på krispig tofu i en klibbig sesamsås som passar perfekt för den som vill lära sig laga mer vegetariskt.",
+    "tags": [
+      "tofu",
+      "veganskt",
+      "asiatiskt",
+      "middag",
+      "vardagsmat"
+    ],
+    "keyComponents": {
+      "protein": "Fast tofu",
+      "fatBase": "Sesamolja och ketchup",
+      "base": "Ris"
+    },
+    "ingredients": [
+      {
+        "item": "Fast tofu",
+        "amount": 400,
+        "unit": "g",
+        "section": "Tofu"
+      },
+      {
+        "item": "Majsstärkelse",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Tofu"
+      },
+      {
+        "item": "Salt",
+        "amount": 0,
+        "unit": "efter smak",
+        "section": "Tofu"
+      },
+      {
+        "item": "Neutral olja",
+        "amount": 0.5,
+        "unit": "msk",
+        "section": "Tofu"
+      },
+      {
+        "item": "Ketchup",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Sojasås",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Strösocker",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Vinäger (t.ex. risvinäger)",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Sesamolja",
+        "amount": 2,
+        "unit": "tsk",
+        "section": "Sås"
+      },
+      {
+        "item": "Rostade sesamfrön",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Sås"
+      }
+    ],
+    "instructions": [
+      "Riv tofun i mindre bitar med händerna.",
+      "Blanda tofu-bitarna med majsstärkelse, salt och olja i en bunke tills de är jämnt täckta.",
+      "Tillaga tofun i ugn på 190°C i 17–20 minuter, alternativt i en air fryer i ca 15 minuter eller stek i en panna tills den är krispig.",
+      "Blanda alla ingredienser till såsen i en stekpanna.",
+      "Rör om väl och låt såsen småkoka tills den har tjocknat något.",
+      "Tillsätt den krispiga tofun i pannan och vänd runt tills alla bitar är täckta av sås.",
+      "Toppa med extra sesamfrön och servera med ris och ångkokt broccoli eller en fräsch gurksallad."
+    ]
+  },
+  {
+    "id": 9,
+    "title": "20 minuters chili- och limetofu",
+    "description": "Krispig och smakrik tofu tillagad i airfryer, täckt med en syrlig och stark sås baserad på lime, chili och miso.",
+    "tags": [
+      "vegan",
+      "tofu",
+      "airfryer",
+      "snabblagat",
+      "asiatiskt"
+    ],
+    "keyComponents": {
+      "protein": "Tofu",
+      "fatBase": "Chiliolja",
+      "base": "Ris (valfritt tillbehör)"
+    },
+    "ingredients": [
+      {
+        "item": "Mediumfast tofu",
+        "amount": 400,
+        "unit": "g",
+        "section": "Tofu"
+      },
+      {
+        "item": "Majsstärkelse",
+        "amount": 5,
+        "unit": "dl",
+        "section": "Panering"
+      },
+      {
+        "item": "Salt",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Panering"
+      },
+      {
+        "item": "Chilipulver",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Panering"
+      },
+      {
+        "item": "Malen koriander",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Panering"
+      },
+      {
+        "item": "Chiliolja",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Mörk sojasås",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Vegetarisk oystersås",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Ljus misopasta",
+        "amount": 0.5,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Agavesirap",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Lime (pressad saft)",
+        "amount": 2,
+        "unit": "st",
+        "section": "Sås"
+      },
+      {
+        "item": "Vatten",
+        "amount": 0.5,
+        "unit": "dl",
+        "section": "Sås"
+      },
+      {
+        "item": "Grovmalen svartpeppar",
+        "amount": 2,
+        "unit": "tsk",
+        "section": "Sås"
+      },
+      {
+        "item": "Sesamfrön",
+        "amount": 0,
+        "unit": "för garnering",
+        "section": "Garnering"
+      }
+    ],
+    "instructions": [
+      "Skär tofun i kuber. Du behöver inte pressa ur vätskan ur tofun.",
+      "Blanda majsstärkelse, salt, chilipulver och korianderpulver i en skål för att skapa paneringen.",
+      "Vänd tofukuberna i mjölblandningen så att de täcks ordentligt.",
+      "Ringla lite olja över de panerade tofukuberna och tillaga i airfryer på 190°C i cirka 15 minuter tills de är krispiga.",
+      "Under tiden tofun tillagas, blanda samman alla ingredienser till såsen: chiliolja, mörk soja, vegetarisk oystersås, misopasta, agavesirap, pressad lime, vatten och svartpeppar.",
+      "Blanda den krispiga tofun med såsen och toppa med sesamfrön innan servering."
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Lasagnesoppa",
+    "description": "En ny variant på familjefavoriten lasagne där allt lagas smidigt i samma kastrull.",
+    "tags": [
+      "Lasagnesoppa",
+      "Italienskt",
+      "Soppa",
+      "Vardagsmiddag",
+      "Zeina Mourtada"
+    ],
+    "keyComponents": {
+      "protein": "Nötfärs",
+      "fatBase": "Olja",
+      "base": "Pasta"
+    },
+    "ingredients": [
+      {
+        "item": "Pasta, gärna räfflade",
+        "amount": 200,
+        "unit": "g",
+        "section": "Soppa"
+      },
+      {
+        "item": "Nötfärs",
+        "amount": 400,
+        "unit": "g",
+        "section": "Soppa"
+      },
+      {
+        "item": "Gul lök",
+        "amount": 1,
+        "unit": "st",
+        "section": "Soppa"
+      },
+      {
+        "item": "Morötter",
+        "amount": 2,
+        "unit": "st",
+        "section": "Soppa"
+      },
+      {
+        "item": "Stjälkselleri",
+        "amount": 2,
+        "unit": "stjälkar",
+        "section": "Soppa"
+      },
+      {
+        "item": "Vitlök",
+        "amount": 4,
+        "unit": "klyftor",
+        "section": "Soppa"
+      },
+      {
+        "item": "Paprikapulver",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Soppa"
+      },
+      {
+        "item": "Torkad oregano",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Soppa"
+      },
+      {
+        "item": "Tomatpuré",
+        "amount": 2.5,
+        "unit": "msk",
+        "section": "Soppa"
+      },
+      {
+        "item": "Dijonsenap",
+        "amount": 1.5,
+        "unit": "tsk",
+        "section": "Soppa"
+      },
+      {
+        "item": "Krossade tomater",
+        "amount": 400,
+        "unit": "g",
+        "section": "Soppa"
+      },
+      {
+        "item": "Vatten, hett",
+        "amount": 1,
+        "unit": "l",
+        "section": "Soppa"
+      },
+      {
+        "item": "Grönsaksbuljongtärningar",
+        "amount": 2,
+        "unit": "st",
+        "section": "Soppa"
+      },
+      {
+        "item": "Salt",
+        "amount": null,
+        "unit": "efter smak",
+        "section": "Soppa"
+      },
+      {
+        "item": "Peppar",
+        "amount": null,
+        "unit": "efter smak",
+        "section": "Soppa"
+      },
+      {
+        "item": "Färsk basilika",
+        "amount": null,
+        "unit": "efter smak",
+        "section": "Till servering"
+      },
+      {
+        "item": "Parmesanost, finriven",
+        "amount": null,
+        "unit": "efter smak",
+        "section": "Till servering"
+      }
+    ],
+    "instructions": [
+      {
+        "text": "Skala och finhacka lök. Skala och riv morot grovt. Finhacka stjälksellerin.",
+        "section": "Tillagning"
+      },
+      {
+        "text": "Fräs grönsakerna mjuka i olja i en stor kastrull.",
+        "section": "Tillagning"
+      },
+      {
+        "text": "Tillsätt färsen och riv i vitlöken. Bryn tills färsen fått färg och smular sig.",
+        "section": "Tillagning"
+      },
+      {
+        "text": "Blanda i paprikapulver, oregano, senap och tomatpuré. Låt fräsa med i 2-3 minuter.",
+        "section": "Tillagning"
+      },
+      {
+        "text": "Tillsätt krossade tomater, buljong och hett vatten. Krydda med salt och peppar.",
+        "section": "Tillagning"
+      },
+      {
+        "text": "Låt soppan småkoka i cirka 15-20 minuter.",
+        "section": "Tillagning"
+      },
+      {
+        "text": "Vänd ner pastan och sjud tills den mjuknat. Späd eventuellt med mer vatten.",
+        "section": "Tillagning"
+      },
+      {
+        "text": "Toppa soppan med färsk basilika och riven parmesan vid servering.",
+        "section": "Servering"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Snabba frallor",
+    "description": "Snabba ljusa frallor som bara behöver jäsa i 15 minuter. Utmärkta till frukost eller soppa.",
+    "tags": [
+      "Bröd",
+      "Frukost",
+      "Snabbt",
+      "Baka",
+      "Frallor"
+    ],
+    "keyComponents": {
+      "protein": "Mjölk",
+      "fatBase": "Smör",
+      "base": "Vetemjöl"
+    },
+    "ingredients": [
+      {
+        "item": "Färsk jäst",
+        "amount": 25,
+        "unit": "g",
+        "section": "Deg"
+      },
+      {
+        "item": "Smör",
+        "amount": 25,
+        "unit": "g",
+        "section": "Deg"
+      },
+      {
+        "item": "Vatten",
+        "amount": 1,
+        "unit": "dl",
+        "section": "Deg"
+      },
+      {
+        "item": "Mjölk (3 %)",
+        "amount": 2,
+        "unit": "dl",
+        "section": "Deg"
+      },
+      {
+        "item": "Strösocker",
+        "amount": 0.5,
+        "unit": "msk",
+        "section": "Deg"
+      },
+      {
+        "item": "Salt",
+        "amount": 1,
+        "unit": "tsk",
+        "section": "Deg"
+      },
+      {
+        "item": "Vetemjöl",
+        "amount": 400,
+        "unit": "g",
+        "section": "Deg"
+      },
+      {
+        "item": "Vatten till formen",
+        "amount": 3,
+        "unit": "dl",
+        "section": "Gräddning"
+      }
+    ],
+    "instructions": [
+      {
+        "text": "Smula jästen i en degbunke.",
+        "section": "Deg"
+      },
+      {
+        "text": "Smält smöret. Blanda med vatten och mjölk till 37°C. Häll över jästen och rör om.",
+        "section": "Deg"
+      },
+      {
+        "text": "Rör i socker och salt. Arbeta in mjölet till en smidig deg. Knåda i 5 minuter.",
+        "section": "Deg"
+      },
+      {
+        "text": "Dela degen i 8 bitar. Rulla till bullar på en plåt. Jäs under bakduk i 15 minuter.",
+        "section": "Utbakning"
+      },
+      {
+        "text": "Sätt ugnen på 250°C.",
+        "section": "Gräddning"
+      },
+      {
+        "text": " Ställ en ugnsform av metall i botten av ugnen, häll vatten i formen och grädda sedan brödet mitt i ugnen i 12 minuter.",
+        "section": "Gräddning"
+      }
+    ]
+  }
 ]
