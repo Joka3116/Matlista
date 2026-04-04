@@ -1,18 +1,21 @@
 <script setup>
 import { ref } from 'vue'
-import HelloWorld from './components/HelloWorld.vue' 
+
+// Importera vyerna - Se till att namnen matchar filerna i mappen
 import RecipeFull from './components/RecipeFull.vue'
-import ShoppingListView from './components/ShoppingListView.vue'
-import RecipeGenerator from './components/RecipeGenerator.vue'
+import ShoppingList from './components/shopping/ShoppingList.vue' // Rätt mapp!
+import MealPlanner from './components/MealPlanner.vue' // Matchar namnet vi kom överens om
+import HomepageView from './components/HomepageView.vue'
 
 // --- NAVIGERING ---
-const currentView = ref('home') // 'home', 'recipe', 'generator', 'shopping'
+const currentView = ref('home') 
 const selectedRecipeId = ref(null)
 
 // --- DATA ---
 const activeShoppingList = ref({
   title: '',
-  items: []
+  items: [],
+  recipes: [] // Bra att ha med en tom array för recept-källor
 })
 
 // --- FUNKTIONER ---
@@ -27,7 +30,6 @@ const handleNavigate = (target) => {
     currentView.value = 'generator'
     window.scrollTo(0, 0)
   }
-  // Här kan vi lägga till 'Inspiration' senare
 }
 
 const handleCreateList = (listData) => {
@@ -43,12 +45,12 @@ const goBack = () => {
 </script>
 
 <template>
-<HelloWorld 
-  v-if="currentView === 'home'" 
-  @selectRecipe="goToRecipe"
-  @navigate="handleNavigate"
-  @createList="handleCreateList" 
-/>
+  <HomepageView 
+    v-if="currentView === 'home'" 
+    @selectRecipe="goToRecipe"
+    @navigate="handleNavigate"
+    @createList="handleCreateList" 
+  />
 
   <RecipeFull 
     v-else-if="currentView === 'recipe'" 
@@ -57,13 +59,13 @@ const goBack = () => {
     @createList="handleCreateList"
   />
 
-  <RecipeGenerator 
+  <MealPlanner 
     v-else-if="currentView === 'generator'"
     @back="goBack"
     @createList="handleCreateList"
   />
 
-  <ShoppingListView
+  <ShoppingList
     v-else-if="currentView === 'shopping'"
     :listData="activeShoppingList"
     @back="goBack"
@@ -71,25 +73,10 @@ const goBack = () => {
 </template>
 
 <style>
-/* Globala inställningar */
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  overflow-x: hidden;
-  font-family: 'Inter', sans-serif;
-}
-
-button {
-  cursor: pointer;
-  touch-action: manipulation; /* Stänger av dubbelklicks-zoom */
-}
-
-.ingredient-item, .item-row {
+/* Här behöver du bara ha kvar det som INTE finns i din style.css.
+  Det mesta (body, html, box-sizing) ligger redan där nu!
+*/
+button, .ingredient-item, .item-row {
   touch-action: manipulation;
 }
 </style>
