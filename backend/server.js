@@ -88,7 +88,8 @@ Svara ENDAST med ett giltigt JSON-objekt enligt detta format:
   ],
   "instructions": [
     { "text": "", "section": "" }
-  ]
+  ],
+    "ratings": []
 }
 `;
 
@@ -122,7 +123,11 @@ Svara ENDAST med ett giltigt JSON-objekt enligt detta format:
 
     // Beräkna nästa ID
     const nextId = recipes.length > 0 ? Math.max(...recipes.map(r => r.id)) + 1 : 1;
-    const finalRecipe = { id: nextId, ...processedRecipe };
+    const finalRecipe = { 
+      id: nextId, 
+      ...processedRecipe,
+      sourceUrl: url // <--- Denna rad sparar länken som skickades in i början
+    };
 
     recipes.push(finalRecipe);
     
@@ -143,4 +148,52 @@ Svara ENDAST med ett giltigt JSON-objekt enligt detta format:
   }
 });
 
-app.listen(3000, () => console.log('🚀 Backend körs på http://localhost:3000'));
+// --- NY ROUTE: BETYGSÄTTNING ---
+app.post('/api/recipes/:id/rate', (req, res) => {
+  const { id } = req.params;
+  const { rating } = req.body;
+
+  // Validering
+  if (!rating || rating < 1 || rating > 5) {
+    return res.status(400).json({ error: "Betyget måste vara mellan 1 och 5." });
+  }
+
+  try {
+    const fileData = fs.readFileSync(recipeFilePath, 'utf8');
+    let recipes = JSON.parse(fileData);
+    
+    // Hitta rätt recept (kom ihåg att id i JSON är Number)
+    const index = recipes.findIndex(r => r.id === parseInt(id));
+    
+    if (index === -1) {
+      return res.status(404).json({ error: "Receptet hittades inte." });
+    }
+
+    // Skapa ratings-fältet om det inte finns (för gamla recept)
+    if (!recipes[index].ratings) {
+      recipes[index].ratings = [];
+    }
+
+    // Lägg till det nya betyget
+    recipes[index].ratings.push(Number(rating));
+
+    // Spara ner till filen
+    fs.writeFileSync(recipeFilePath, JSON.stringify(recipes, null, 2), 'utf8');
+
+    console.log(`⭐ Nytt betyg (${rating}/5) tillagt på: ${recipes[index].title}`);
+
+    res.json({ 
+      success: true, 
+      ratings: recipes[index].ratings 
+    });
+
+  } catch (error) {
+    console.error("❌ Fel vid röstning:", error.message);
+    res.status(500).json({ error: "Kunde inte spara betyg." });
+  }
+});
+
+const PORT = 3000;
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Backend körs på port ${PORT}`);
+});

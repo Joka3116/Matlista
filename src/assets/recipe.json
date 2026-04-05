@@ -64,6 +64,10 @@
       "Grädda på plåt under folie i 10 min, sen utan folie i 3-5 min.",
       "Hacka grönsaker och blanda med sumac, örter och citron.",
       "Servera i tunnbröd med vitlökssås."
+    ],
+    "ratings": [
+      5,
+      2
     ]
   },
   {
@@ -583,6 +587,9 @@
         "text": "Lägg tillbaka tofun i såsen. Toppa med salladslök och sesamfrön. Servera med ris.",
         "section": "Servering"
       }
+    ],
+    "ratings": [
+      3
     ]
   },
   {
@@ -849,6 +856,13 @@
       "Rör om väl och låt såsen småkoka tills den har tjocknat något.",
       "Tillsätt den krispiga tofun i pannan och vänd runt tills alla bitar är täckta av sås.",
       "Toppa med extra sesamfrön och servera med ris och ångkokt broccoli eller en fräsch gurksallad."
+    ],
+    "ratings": [
+      5,
+      5,
+      5,
+      3,
+      2
     ]
   },
   {
@@ -1209,5 +1223,191 @@
         "section": "Gräddning"
       }
     ]
+  },
+  {
+    "id": 12,
+    "title": "Krämig pasta med vitlök, parmesan och kyckling",
+    "description": "En smakrik pastarätt med gyllene stekt kyckling i en krämig sås baserad på parmesan, grädde och italienska örter.",
+    "tags": [
+      "Pasta",
+      "Kyckling",
+      "Parmesan",
+      "Vardagsmat",
+      "Italienskt"
+    ],
+    "keyComponents": {
+      "protein": "Kycklingbröstfilé",
+      "fatBase": "Vispgrädde och smör",
+      "base": "Pasta"
+    },
+    "ingredients": [
+      {
+        "item": "Kycklingbröstfilé",
+        "amount": 450,
+        "unit": "g",
+        "section": "Kyckling"
+      },
+      {
+        "item": "Salt",
+        "amount": null,
+        "unit": "efter smak",
+        "section": "Kyckling"
+      },
+      {
+        "item": "Rökt paprikapulver",
+        "amount": 1,
+        "unit": "tsk",
+        "section": "Kyckling"
+      },
+      {
+        "item": "Vitlökspulver",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Kyckling"
+      },
+      {
+        "item": "Svartpeppar",
+        "amount": 1,
+        "unit": "tsk",
+        "section": "Kyckling"
+      },
+      {
+        "item": "Olja (till marinad)",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Kyckling"
+      },
+      {
+        "item": "Ghee eller klarnat smör",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Kyckling"
+      },
+      {
+        "item": "Smör",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Kyckling"
+      },
+      {
+        "item": "Gul lök, finhackad",
+        "amount": 1,
+        "unit": "liten",
+        "section": "Sås"
+      },
+      {
+        "item": "Färsk vitlök, hackad",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Vetemjöl",
+        "amount": 2,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Kycklingbuljong",
+        "amount": 3.75,
+        "unit": "dl",
+        "section": "Sås"
+      },
+      {
+        "item": "Vispgrädde",
+        "amount": 3.75,
+        "unit": "dl",
+        "section": "Sås"
+      },
+      {
+        "item": "Salt",
+        "amount": null,
+        "unit": "efter smak",
+        "section": "Sås"
+      },
+      {
+        "item": "Rökt paprikapulver",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Chiliflakes",
+        "amount": 1,
+        "unit": "tsk",
+        "section": "Sås"
+      },
+      {
+        "item": "Svartpeppar",
+        "amount": 0.5,
+        "unit": "tsk",
+        "section": "Sås"
+      },
+      {
+        "item": "Vitlökspulver",
+        "amount": 1,
+        "unit": "tsk",
+        "section": "Sås"
+      },
+      {
+        "item": "Torkad persilja",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Italiensk kryddmix",
+        "amount": 1,
+        "unit": "msk",
+        "section": "Sås"
+      },
+      {
+        "item": "Parmesanost, nyriven",
+        "amount": 1.25,
+        "unit": "dl",
+        "section": "Sås"
+      },
+      {
+        "item": "Pasta",
+        "amount": 280,
+        "unit": "g",
+        "section": "Montering"
+      }
+    ],
+    "instructions": [
+      {
+        "text": "Krydda kycklingen med salt, peppar, vitlökspulver och paprikapulver. Tillsätt olja och marinera i en timme.",
+        "section": "Kyckling"
+      },
+      {
+        "text": "Stek kycklingen i ghee 8-10 minuter på medelvärme tills den är genomstekt och fått färg.",
+        "section": "Kyckling"
+      },
+      {
+        "text": "Lyft ur kycklingen, skiva den och ställ åt sidan.",
+        "section": "Kyckling"
+      },
+      {
+        "text": "Smält smör i samma panna. Fräs lök och vitlök tills de är mjuka och doftar gott.",
+        "section": "Sås"
+      },
+      {
+        "text": "Rör ner kryddorna och mjölet. Låt fräsa under omrörning i ungefär en minut.",
+        "section": "Sås"
+      },
+      {
+        "text": "Tillsätt kycklingbuljong gradvis. Sjud på medelvärme i 2-4 minuter tills såsen börjar tjockna.",
+        "section": "Sås"
+      },
+      {
+        "text": "Vispa ner grädde och låt sjuda ytterligare. Vänd ner parmesanost och torkad persilja.",
+        "section": "Sås"
+      },
+      {
+        "text": "Blanda ner kokt pasta i såsen och toppa med skivad kyckling. Servera med extra parmesan.",
+        "section": "Montering"
+      }
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DWPAEeFjjpG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
   }
 ]

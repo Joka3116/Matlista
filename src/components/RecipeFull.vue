@@ -18,33 +18,25 @@ const checkedIngredients = ref([])
 const checkedSteps = ref([])
 
 // --- GRUPPERINGSLOGIK ---
-
-// Grupperar ingredienser och multiplicerar mängden samtidigt
 const groupedIngredients = computed(() => {
   if (!recipe.value) return {}
-  
   return recipe.value.ingredients.reduce((acc, ing, index) => {
-    const sectionName = ing.section || '' // Tom sträng om ingen sektion finns
+    const sectionName = ing.section || ''
     if (!acc[sectionName]) acc[sectionName] = []
-    
     acc[sectionName].push({
       ...ing,
-      originalIndex: index, // Sparar index för att checkboxen ska funka rätt
+      originalIndex: index,
       calculatedAmount: ing.amount * multiplier.value
     })
     return acc
   }, {})
 })
 
-// Grupperar instruktioner
 const groupedInstructions = computed(() => {
   if (!recipe.value) return {}
-  
   return recipe.value.instructions.reduce((acc, step, index) => {
-    // Om instruktionen är ett objekt med 'section', använd den, annars kolla 'section' sträng
     const sectionName = (typeof step === 'object' ? step.section : null) || ''
     if (!acc[sectionName]) acc[sectionName] = []
-    
     acc[sectionName].push({
       text: typeof step === 'object' ? step.text : step,
       originalIndex: index
@@ -83,33 +75,96 @@ const toggleStep = (idx) => {
 }
 
 const startShopping = () => {
-  // Filtrera ut de ingredienser som inte är bockade
   const toBuy = recipe.value.ingredients
     .map(ing => ({ ...ing, amount: ing.amount * multiplier.value }))
     .filter((_, idx) => !checkedIngredients.value.includes(idx))
 
-  // Vi skickar med receptet i en array så att ShoppingListView 
-  // kan loopa igenom "källrecepten" på samma sätt som för veckoplaneraren
   emit('createList', {
     title: `${recipe.value.title}`,
     subtitle: multiplier.value === 1 ? '2-4 personer' : '6-8 personer',
     items: toBuy,
-    recipes: [recipe.value] // Skickar med detta recept som källa
+    recipes: [recipe.value]
   })
 }
+
+// --- HJÄLPFUNKTIONER (Nu ligger den rätt!) ---
+const getSourceName = (url) => {
+  if (!url) return ''
+  try {
+    const domain = new URL(url).hostname.replace('www.', '')
+    return domain.charAt(0).toUpperCase() + domain.slice(1)
+  } catch (e) {
+    return 'Originalkälla'
+  }
+}
+
+// Lägg till detta i din <script setup> (t.ex. efter getSourceName)
+
+const averageRating = computed(() => {
+  if (!recipe.value?.ratings || recipe.value.ratings.length === 0) return 0;
+  const sum = recipe.value.ratings.reduce((a, b) => a + b, 0);
+  return (sum / recipe.value.ratings.length).toFixed(1);
+});
+
+const submitRating = async (val) => {
+  try {
+    const currentHost = window.location.hostname;
+    const response = await fetch(`http://${currentHost}:3000/api/recipes/${props.recipeId}/rate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rating: val })
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      // Uppdatera lokalt så att stjärnorna ändras direkt utan omladdning
+      recipe.value.ratings = data.ratings;
+      alert(`Tack! Du gav receptet ${val} stjärnor.`);
+    }
+  } catch (error) {
+    console.error("Kunde inte spara betyg:", error);
+  }
+};
 </script>
 <template>
   <div class="page-container" :style="{ background: dynamicGradient }">
     <div v-if="recipe" class="recipe-card-container">
       <button class="back-btn" @click="$emit('back')">← Tillbaka</button>
 
-      <header class="recipe-header">
-        <h1>{{ recipe.title }}</h1>
-        <p class="description">{{ recipe.description }}</p>
-        <div class="tag-row">
-          <span v-for="tag in recipe.tags" :key="tag" class="tag">#{{ tag }}</span>
-        </div>
-      </header>
+ <header class="recipe-header">
+  <h1>{{ recipe.title }}</h1>
+  <p class="description">{{ recipe.description }}</p>
+  
+  <div class="tag-row">
+    <span v-for="tag in recipe.tags" :key="tag" class="tag">#{{ tag }}</span>
+  </div>
+
+  <div v-if="recipe.sourceUrl" class="source-container">
+    <span class="source-label">Inspiration från:</span>
+    <a :href="recipe.sourceUrl" target="_blank" rel="noopener" class="source-link">
+      {{ getSourceName(recipe.sourceUrl) }} ↗
+    </a>
+  </div>
+</header>
+      
+<div class="rating-display">
+<div class="star-rating">
+  <span 
+    v-for="star in [5, 4, 3, 2, 1]" 
+    :key="star" 
+    class="star"
+    :class="{ 'filled': star <= Math.round(averageRating) }"
+    @click="submitRating(star)"
+  >
+    ★
+  </span>
+</div>
+  <p class="rating-text" v-if="averageRating > 0">
+    {{ averageRating }} / 5 <span class="vote-count">({{ recipe.ratings.length }} röster)</span>
+  </p>
+  <p class="rating-text" v-else>Bli först med att sätta betyg!</p>
+</div>
+
 
       <div class="recipe-grid">
         <section class="white-section">
@@ -406,5 +461,82 @@ const startShopping = () => {
   font-weight: 700;
   margin-bottom: 20px;
   cursor: pointer;
+}
+
+/* --- KÄLLHÄNVISNING --- */
+.source-container {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.source-label {
+  color: #888;
+  font-weight: 500;
+}
+
+.source-link {
+  color: #42b883; /* Din primärgröna färg */
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.source-link:hover {
+  background: rgba(66, 184, 131, 0.1);
+  text-decoration: underline;
+}
+
+/* --- BETYGSSYSTEM --- */
+.rating-display {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse; /* Vänder tillbaka ordningen visuellt */
+  justify-content: center;
+  gap: 5px;
+  font-size: 2rem;
+}
+
+.star {
+  color: #ddd;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* 1. När vi hovrar på en stjärna, tänd den... */
+.star:hover {
+  color: #ffca28;
+  transform: scale(1.2);
+}
+
+/* 2. ...OCH tänd alla stjärnor som kommer "efter" den i koden (vilket är till vänster på skärmen) */
+.star:hover ~ .star {
+  color: #ffca28;
+}
+
+/* Behåll de fyllda stjärnorna för det faktiska betyget */
+.star.filled {
+  color: #ffca28;
+}
+
+/* Gör så att de fyllda stjärnorna blir gråa när vi hovrar på en lägre stjärna 
+   (valfritt, men ger en lyxigare känsla) */
+.star-rating:hover .star {
+  color: #ddd;
+}
+.star-rating .star:hover,
+.star-rating .star:hover ~ .star {
+  color: #ffca28;
 }
 </style>

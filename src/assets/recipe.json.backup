@@ -1116,5 +1116,99 @@
         "section": "Servering"
       }
     ]
+  },
+  {
+    "id": 11,
+    "title": "Snabba frallor",
+    "description": "Snabba ljusa frallor som bara behöver jäsa i 15 minuter. Utmärkta till frukost eller soppa.",
+    "tags": [
+      "Bröd",
+      "Frukost",
+      "Snabbt",
+      "Baka",
+      "Frallor"
+    ],
+    "keyComponents": {
+      "protein": "Mjölk",
+      "fatBase": "Smör",
+      "base": "Vetemjöl"
+    },
+    "ingredients": [
+      {
+        "item": "Färsk jäst",
+        "amount": 25,
+        "unit": "g",
+        "section": "Deg"
+      },
+      {
+        "item": "Smör",
+        "amount": 25,
+        "unit": "g",
+        "section": "Deg"
+      },
+      {
+        "item": "Vatten",
+        "amount": 1,
+        "unit": "dl",
+        "section": "Deg"
+      },
+      {
+        "item": "Mjölk (3 %)",
+        "amount": 2,
+        "unit": "dl",
+        "section": "Deg"
+      },
+      {
+        "item": "Strösocker",
+        "amount": 0.5,
+        "unit": "msk",
+        "section": "Deg"
+      },
+      {
+        "item": "Salt",
+        "amount": 1,
+        "unit": "tsk",
+        "section": "Deg"
+      },
+      {
+        "item": "Vetemjöl",
+        "amount": 400,
+        "unit": "g",
+        "section": "Deg"
+      },
+      {
+        "item": "Vatten till formen",
+        "amount": 3,
+        "unit": "dl",
+        "section": "Gräddning"
+      }
+    ],
+    "instructions": [
+      {
+        "text": "Smula jästen i en degbunke.",
+        "section": "Deg"
+      },
+      {
+        "text": "Smält smöret. Blanda med vatten och mjölk till 37°C. Häll över jästen och rör om.",
+        "section": "Deg"
+      },
+      {
+        "text": "Rör i socker och salt. Arbeta in mjölet till en smidig deg. Knåda i 5 minuter.",
+        "section": "Deg"
+      },
+      {
+        "text": "Dela degen i 8 bitar. Rulla till bullar på en plåt. Jäs under bakduk i 15 minuter.",
+        "section": "Utbakning"
+      },
+      {
+        "text": "Sätt ugnen på 250°C.",
+        "section": "Gräddning"
+      },
+      {
+        "text": " Ställ en ugnsform av metall i botten av ugnen, häll vatten i formen och grädda sedan brödet mitt i ugnen i 12 minuter.",
+        "section": "Gräddning"
+      }
+    ]
   }
+ 
 ]

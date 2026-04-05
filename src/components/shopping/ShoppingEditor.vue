@@ -92,7 +92,7 @@ const removeItem = (itemToRemove) => {
         <div class="edit-controls" @click.stop>
           <div class="mini-picker">
             <select @change="(e) => setManualCategory(ing.item, e.target.value)">
-              <option disabled selected>Byt...</option>
+              <option disabled selected>Byt kategori</option>
               <option v-for="cat in CATEGORY_ORDER.filter(c => c !== 'ÖVRIGT')" :key="cat" :value="cat">
                 {{ cat }}
               </option>
